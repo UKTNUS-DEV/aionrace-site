@@ -9,7 +9,7 @@ design canvas: https://claude.ai/artifact/TiKLgKRPU8KNXfXC73WLR3
 
 | Layer | Follows | Look |
 | --- | --- | --- |
-| **Public pages** (marketing, the front door) | this guide | Outdoor palette, Figtree, season wheel, grass and roots |
+| **Public pages** (marketing, the front door) | this guide | Outdoor palette, Inter, season wheel, grass and roots |
 | **App screens** (dashboard, race day, timing) | `docs/DESIGN.md` | Dense, monochrome, one accent (cobalt) |
 | **An organizer's own public pages** (`/r/`, `/s/`) | the organizer's colours | unchanged |
 
@@ -29,7 +29,7 @@ inside the app. Until he does, the app keeps `DESIGN.md`.
 
 ## Logo and icons
 Season wheel: a bike wheel inside a ring of twelve months (`logo/`). Name beside
-it: AION, Figtree ExtraBold, letter spacing .08em. Rough artwork; a designer
+it: AION, Inter SemiBold, letter spacing .08em. Rough artwork; a designer
 should redraw it. Icons: Events (flag), Time (stopwatch), Schedule (calendar)
 (`icons/`).
 
@@ -61,7 +61,7 @@ A preview of every step is in `palette.html`.
 Note: the logo and icons in `logo/` and `icons/` still use the retired #FAB44B. They are unchanged until Josh asks for a redraw.
 
 ## Type and shape
-Figtree (400, 600, 700, 800). Numbers and clocks: JetBrains Mono, tabular.
+Inter (400, 500, 600; headlines 600, never heavier). Chosen 2026-12-06 over Figtree, which read too bold and casual. Numbers and clocks: JetBrains Mono, tabular.
 Flat. Corners 4px in dense tables, 6px on buttons and cards. No gradients on
 controls, no heavy shadows. Self-host fonts when a page goes final.
 

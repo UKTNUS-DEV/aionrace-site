@@ -51,7 +51,7 @@
   --aion-link: var(--aion-sky-dusk);
   --aion-on: var(--aion-grass-leaf);         /* status: on (white text) */
 
-  --aion-font: "Figtree", system-ui, sans-serif;
+  --aion-font: "Inter", system-ui, sans-serif;
   --aion-mono: "JetBrains Mono", ui-monospace, monospace;
   --aion-radius-table: 4px;
   --aion-radius: 6px;
