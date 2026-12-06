@@ -5,26 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AION — Grassroots Race Timing Platform</title>
 <meta name="description" content="AI-powered race timing for grassroots cycling events. Live RFID timing, GPS tracking, instant results, AI race insights and series standings.">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta name="theme-color" content="#16a34a">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --green: #22c55e;
-    --green-dark: #16a34a;
-    --green-dim: rgba(34,197,94,0.15);
-    --green-border: rgba(34,197,94,0.25);
-    --bg: #080d0a;
-    --surface: #0e1510;
-    --surface2: #131a14;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --text: #f0f5f1;
-    --text-muted: rgba(255,255,255,0.5);
-    --text-dim: rgba(255,255,255,0.3);
-    --radius: 12px;
-    --radius-sm: 8px;
-  }
+  
   html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -38,7 +25,7 @@
   /* NAV */
   nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(8,13,10,0.92);
+    background: #fff;
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
     padding: 0 24px;
@@ -54,12 +41,12 @@
   }
   .logo-icon svg { width: 16px; height: 16px; }
   .logo-text { font-size: 17px; font-weight: 600; color: var(--text); }
-  .logo-text span { color: var(--green); }
+  .logo-text span { color: var(--accent); }
   .nav-links { display: flex; align-items: center; gap: 20px; }
   .nav-links a { font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.15s; }
   .nav-links a:hover { color: var(--text); }
   .nav-cta {
-    background: var(--green); color: #030804;
+    background: var(--green); color: #4C3625;
     text-decoration: none; padding: 7px 18px;
     border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
     transition: opacity 0.15s;
@@ -70,7 +57,7 @@
   .hero {
     padding: 100px 24px 80px;
     text-align: center;
-    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34,197,94,0.12), transparent);
+    background: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(250,180,75,0.12), transparent);
     border-bottom: 1px solid var(--border);
     position: relative;
     overflow: hidden;
@@ -78,13 +65,13 @@
   .hero::before {
     content: '';
     position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 100%, rgba(34,197,94,0.04), transparent 60%);
+    background: radial-gradient(circle at 50% 100%, rgba(250,180,75,0.04), transparent 60%);
     pointer-events: none;
   }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 7px;
     background: var(--green-dim); border: 1px solid var(--green-border);
-    color: var(--green); font-size: 12px; font-weight: 500;
+    color: var(--accent); font-size: 12px; font-weight: 500;
     padding: 5px 14px; border-radius: 100px; margin-bottom: 28px;
   }
   .hero-badge-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
@@ -94,7 +81,7 @@
     font-weight: 600; line-height: 1.1; letter-spacing: -0.5px;
     color: var(--text); max-width: 760px; margin: 0 auto 18px;
   }
-  .hero h1 em { font-style: normal; color: var(--green); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
   .hero-sub {
     font-size: clamp(15px, 2vw, 18px);
     color: var(--text-muted); max-width: 560px;
@@ -107,7 +94,7 @@
   }
   .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn-primary {
-    background: var(--green); color: #030804;
+    background: var(--green); color: #4C3625;
     text-decoration: none; padding: 13px 28px;
     border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
     display: inline-flex; align-items: center; gap: 6px; transition: opacity 0.15s;
@@ -120,13 +107,13 @@
     border: 1px solid var(--border2); transition: border-color 0.15s;
     display: inline-flex; align-items: center; gap: 6px;
   }
-  .btn-ghost:hover { border-color: var(--green); color: var(--green); }
+  .btn-ghost:hover { border-color: var(--green); color: var(--accent); }
 
   /* SECTIONS */
   section { padding: 80px 24px; border-bottom: 1px solid var(--border); }
   section:nth-child(even) { background: var(--surface); }
   .inner { max-width: 1100px; margin: 0 auto; }
-  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px; }
+  .section-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px; }
   .section-title { font-size: clamp(22px, 3.5vw, 36px); font-weight: 600; line-height: 1.2; color: var(--text); margin-bottom: 14px; }
   .section-desc { font-size: 15px; color: var(--text-muted); max-width: 540px; line-height: 1.75; margin-bottom: 48px; }
 
@@ -134,7 +121,7 @@
   .stats { display: flex; gap: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 0; }
   .stat { flex: 1; padding: 20px 24px; border-right: 1px solid var(--border); text-align: center; background: var(--surface2); }
   .stat:last-child { border-right: none; }
-  .stat-num { font-size: 26px; font-weight: 600; color: var(--green); margin-bottom: 2px; }
+  .stat-num { font-size: 26px; font-weight: 600; color: var(--accent); margin-bottom: 2px; }
   .stat-label { font-size: 12px; color: var(--text-muted); }
 
   /* FEATURE CARDS */
@@ -142,14 +129,14 @@
   .card { background: var(--surface2); padding: 24px; transition: background 0.15s; }
   .card:hover { background: var(--surface); }
   .card-icon { width: 38px; height: 38px; background: var(--green-dim); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; border: 1px solid var(--green-border); }
-  .card-icon svg { width: 18px; height: 18px; stroke: var(--green); }
+  .card-icon svg { width: 18px; height: 18px; stroke: var(--accent); }
   .card h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
   .card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
-  .card-tag { display: inline-block; font-size: 10px; font-weight: 500; background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.2); padding: 2px 8px; border-radius: 100px; margin-top: 8px; }
+  .card-tag { display: inline-block; font-size: 10px; font-weight: 500; background: rgba(250,180,75,0.12); color: #8A6A12; border: 1px solid rgba(250,180,75,0.2); padding: 2px 8px; border-radius: 100px; margin-top: 8px; }
 
   /* HOW IT WORKS */
   .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
-  .step-num { width: 40px; height: 40px; background: var(--green-dim); border: 1px solid var(--green-border); color: var(--green); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
+  .step-num { width: 40px; height: 40px; background: var(--green-dim); border: 1px solid var(--green-border); color: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; margin-bottom: 14px; }
   .step h3 { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
   .step p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
 
@@ -158,41 +145,41 @@
   table { width: 100%; border-collapse: collapse; min-width: 680px; }
   thead th { padding: 14px 20px; font-size: 12px; font-weight: 500; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.07em; border-bottom: 1px solid var(--border); text-align: center; background: var(--surface2); }
   thead th:first-child { text-align: left; }
-  thead th.aion-col { color: var(--green); background: rgba(34,197,94,0.06); border-bottom: 2px solid var(--green); }
+  thead th.aion-col { color: var(--accent); background: rgba(250,180,75,0.06); border-bottom: 2px solid var(--green); }
   .group-row td { padding: 10px 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); background: var(--surface2); border-bottom: 1px solid var(--border); }
   .feat-row { border-bottom: 1px solid var(--border); }
-  .feat-row:hover td { background: rgba(255,255,255,0.02); }
+  .feat-row:hover td { background: rgba(76,54,37,0.05); }
   .feat-row td { padding: 13px 20px; }
   .feat-row td:first-child { }
   .feat-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
   .feat-desc { font-size: 12px; color: var(--text-dim); }
   .feat-row td.center { text-align: center; }
-  .feat-row td.aion-col { background: rgba(34,197,94,0.04); }
-  .chk-yes { color: var(--green); font-size: 16px; }
+  .feat-row td.aion-col { background: rgba(250,180,75,0.04); }
+  .chk-yes { color: var(--accent); font-size: 16px; }
   .chk-no { color: rgba(255,255,255,0.2); font-size: 16px; }
-  .chk-partial { color: #fbbf24; font-size: 16px; }
-  .soon { font-size: 11px; font-weight: 500; color: #fbbf24; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.2); padding: 2px 8px; border-radius: 100px; }
+  .chk-partial { color: #8A6A12; font-size: 16px; }
+  .soon { font-size: 11px; font-weight: 500; color: #8A6A12; background: rgba(250,180,75,0.1); border: 1px solid rgba(250,180,75,0.2); padding: 2px 8px; border-radius: 100px; }
 
   /* PRICING */
   .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .price-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
-  .price-card.featured { border: 1px solid var(--green-border); background: rgba(34,197,94,0.04); position: relative; }
-  .featured-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--green); color: #030804; font-size: 11px; font-weight: 600; padding: 3px 14px; border-radius: 100px; white-space: nowrap; }
+  .price-card.featured { border: 1px solid var(--green-border); background: rgba(250,180,75,0.04); position: relative; }
+  .featured-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--green); color: #4C3625; font-size: 11px; font-weight: 600; padding: 3px 14px; border-radius: 100px; white-space: nowrap; }
   .price-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-dim); margin-bottom: 8px; }
   .price-val { font-size: 26px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
   .price-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.6; }
   .price-feat { font-size: 13px; color: var(--text-muted); padding: 5px 0; display: flex; align-items: flex-start; gap: 8px; }
-  .price-feat .c { color: var(--green); flex-shrink: 0; margin-top: 2px; }
-  .price-cta { margin-top: 24px; display: block; text-align: center; padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--green-border); color: var(--green); transition: background 0.15s; }
+  .price-feat .c { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .price-cta { margin-top: 24px; display: block; text-align: center; padding: 10px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--green-border); color: var(--accent); transition: background 0.15s; }
   .price-cta:hover { background: var(--green-dim); }
-  .price-cta.solid { background: var(--green); color: #030804; border-color: var(--green); }
+  .price-cta.solid { background: var(--green); color: #4C3625; border-color: var(--green); }
   .price-cta.solid:hover { opacity: 0.9; }
   .price-note { margin-top: 24px; padding: 16px 20px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; color: var(--text-muted); line-height: 1.6; text-align: center; }
 
   /* AI SECTION */
   .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
   .ai-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
-  .ai-card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--green); margin-bottom: 8px; }
+  .ai-card-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
   .ai-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-style: italic; }
   .ai-card-name { font-size: 12px; font-weight: 500; color: var(--text-dim); margin-top: 10px; }
 
@@ -200,19 +187,19 @@
   .flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin: 28px 0; }
   .flow-node { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 18px; font-size: 13px; font-weight: 500; color: var(--text); text-align: center; }
   .flow-node span { display: block; font-size: 11px; color: var(--text-dim); font-weight: 400; margin-top: 2px; }
-  .flow-arrow { color: var(--green); font-size: 16px; }
+  .flow-arrow { color: var(--accent); font-size: 16px; }
 
   /* AION MEANING */
   .meaning-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
   .meaning-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-  .meaning-card h3 { font-size: 13px; font-weight: 600; color: var(--green); margin-bottom: 8px; }
+  .meaning-card h3 { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
   .meaning-card p { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
 
   /* CONTACT */
   .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
   .contact-point { display: flex; gap: 14px; margin-bottom: 20px; }
   .contact-icon { width: 34px; height: 34px; background: var(--green-dim); border: 1px solid var(--green-border); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
-  .contact-icon svg { width: 16px; height: 16px; stroke: var(--green); }
+  .contact-icon svg { width: 16px; height: 16px; stroke: var(--accent); }
   .contact-point h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
   .contact-point p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
   .form-box { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
@@ -225,26 +212,26 @@
     font-family: inherit; outline: none; transition: border-color 0.15s;
   }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
-  .form-group select option { background: #0e1510; }
+  .form-group select option { background: #fff; }
   .form-group textarea { resize: vertical; }
   .form-submit {
-    width: 100%; padding: 12px; background: var(--green); color: #030804;
+    width: 100%; padding: 12px; background: var(--green); color: #4C3625;
     border: none; border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
     cursor: pointer; font-family: inherit; transition: opacity 0.15s;
   }
   .form-submit:hover { opacity: 0.9; }
   .form-note { font-size: 12px; color: var(--text-dim); text-align: center; margin-top: 12px; }
-  .form-note a { color: var(--green); text-decoration: none; }
+  .form-note a { color: var(--accent); text-decoration: none; }
 
   /* CTA */
-  .cta-section { text-align: center; padding: 80px 24px; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(34,197,94,0.08), transparent); }
+  .cta-section { text-align: center; padding: 80px 24px; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(250,180,75,0.08), transparent); }
   .cta-section h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 600; color: var(--text); margin-bottom: 12px; }
   .cta-section p { font-size: 16px; color: var(--text-muted); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
 
   /* FOOTER */
   footer { padding: 28px 24px; border-top: 1px solid var(--border); text-align: center; background: var(--surface); }
   footer p { font-size: 12px; color: var(--text-dim); }
-  footer a { color: var(--green); text-decoration: none; }
+  footer a { color: var(--accent); text-decoration: none; }
 
   /* MOBILE */
   @media (max-width: 768px) {
@@ -260,57 +247,152 @@
     .hero-actions { flex-direction: column; align-items: center; }
     .btn-primary, .btn-ghost { width: 100%; max-width: 300px; justify-content: center; }
   }
+
+:root{--accent:#4E6A83;--green:#FAB44B;--green-dark:#E89A1F;--green-dim:rgba(250,180,75,.25);--green-border:rgba(250,180,75,.7);
+--bg:#EEF0EC;--surface:#fff;--surface2:#EEF0EC;--border:rgba(76,54,37,.16);--border2:rgba(76,54,37,.3);
+--text:#4C3625;--text-muted:rgba(76,54,37,.82);--text-dim:rgba(76,54,37,.68);--radius:6px;--radius-sm:6px}
+html{color-scheme:light}
+body{font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.5;color:var(--text);background:var(--bg)}
+h1,h2,h3{font-weight:800}
+.pad{padding-left:max(20px,calc((100% - 1100px)/2));padding-right:max(20px,calc((100% - 1100px)/2))}
+/* header */
+nav{position:sticky;top:0;z-index:100;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--border);padding:0}
+.nav-inner{max-width:none;height:auto;min-height:60px;padding:6px max(20px,calc((100% - 1100px)/2));flex-wrap:wrap;gap:0 20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:800;letter-spacing:.08em;color:var(--text)}
+.logo .race{font-weight:500;color:var(--accent);letter-spacing:.04em;margin-left:-4px}
+.nav-links{gap:22px;margin-left:auto}
+.nav-links a{font-size:14px;font-weight:600;color:var(--text);padding:12px 0}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:#FAB44B;color:#4C3625;font-weight:800;border-radius:6px;padding:0 16px;min-height:44px;display:inline-flex;align-items:center}
+/* hero */
+.hero{position:relative;min-height:600px;padding:0;text-align:left;background:#4C3625;border:0;color:#fff;overflow:hidden;display:flex;align-items:center}
+.hero::before{display:none}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 75%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(100deg,rgba(20,24,30,.8),rgba(20,24,30,.5) 50%,rgba(20,24,30,0) 78%)}
+.hero .copy{position:relative;width:100%;padding-top:56px;padding-bottom:56px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.hero .copy>*{max-width:620px}
+.hero .badge{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FAB44B;margin-bottom:14px}
+.hero h1{font-size:clamp(34px,6.4vw,54px);font-weight:800;line-height:1.08;letter-spacing:0;margin:0 0 16px;color:#fff;max-width:640px}
+.hero h1 em{font-style:normal;color:#FAB44B}
+.hero .hero-sub{font-size:clamp(16px,2.2vw,18px);color:#fff;margin:0 0 12px;line-height:1.6;max-width:560px}
+.hero .punchline{font-size:16px;font-weight:700;font-style:normal;color:#FAB44B;margin:0 0 28px;max-width:520px}
+.hero-actions{justify-content:flex-start}
+.btn-primary{background:#FAB44B;color:#4C3625;font-weight:800;font-size:16px;min-height:48px;padding:0 22px;border-radius:6px;text-shadow:none}
+.btn-primary:hover{opacity:1;background:#fbc069}
+.btn-ghost{color:#fff;border:2px solid #fff;font-weight:700;font-size:16px;min-height:48px;padding:0 22px;border-radius:6px;text-shadow:none}
+.btn-ghost:hover{border-color:#FAB44B;color:#FAB44B}
+/* sections */
+section{padding:72px max(20px,calc((100% - 1100px)/2));border-bottom:0}
+section:nth-child(even){background:transparent}
+.inner{max-width:none}
+.section-label{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+.section-title{font-weight:800;line-height:1.1;font-size:clamp(28px,5vw,38px)}
+.section-desc{font-size:17px}
+.stats{border-radius:6px;background:#fff}
+.stat{background:#fff}
+.stat-num{font-weight:800;font-size:30px;color:var(--text)}
+.stat-label{font-size:14px}
+.cards{background:var(--border);border-radius:6px}
+.card{background:#fff}.card:hover{background:#fff}
+.card h3{font-size:18px;font-weight:800}.card p{font-size:15px}
+.card-icon{background:rgba(250,180,75,.3);border:0}
+.card-tag{background:#FAB44B;color:#4C3625;border:0;font-weight:800;font-size:11px;border-radius:4px}
+.step h3{font-size:17px;font-weight:800}.step p{font-size:15px}
+.step-num{background:#4C3625;border:0;color:#fff;font-weight:800;border-radius:6px}
+.flow-node{background:#fff;font-size:14px}
+.flow-node span{color:var(--text-dim);font-size:12px}
+.flow-arrow{color:var(--accent)}
+.ai-card{background:#fff}.ai-card p{font-size:15px}.ai-card-name{font-size:13px}
+.price-card{background:#fff}
+.price-card.featured{border:2px solid #FAB44B;background:#fff}
+.featured-tag{background:#FAB44B;color:#4C3625;font-weight:800;border-radius:4px}
+.price-label{font-size:12px;font-weight:800}.price-val{font-weight:800;font-size:28px}
+.price-desc,.price-feat{font-size:15px}
+.price-cta{border:2px solid #4C3625;color:#4C3625;font-weight:800;border-radius:6px;font-size:15px;padding:12px}
+.price-cta:hover{background:rgba(250,180,75,.25)}
+.price-cta.solid{background:#FAB44B;border-color:#FAB44B;color:#4C3625}
+.price-note{background:#fff;font-size:14px}
+.meaning-card{background:#fff}.meaning-card h3{color:var(--accent);font-size:15px;font-weight:800}.meaning-card p{font-size:15px}
+.contact-icon{background:rgba(250,180,75,.3);border:0}.contact-icon svg{stroke:#4C3625}
+.contact-point h4{font-size:16px;font-weight:800}.contact-point p{font-size:15px}
+.form-box{background:#fff}
+.form-group label{font-size:14px;font-weight:700;color:var(--text)}
+.form-group input,.form-group select,.form-group textarea{background:#fff;font-size:16px;min-height:44px;border:1px solid var(--border2);border-radius:6px}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#4E6A83;box-shadow:0 0 0 2px rgba(78,106,131,.3)}
+.form-submit{background:#FAB44B;color:#4C3625;font-weight:800;font-size:16px;min-height:48px;border-radius:6px}
+.form-submit:hover{opacity:1;background:#fbc069}
+.form-note{font-size:14px}.form-note a{color:var(--accent);font-weight:700}
+.cta-section{background:#fff;padding:72px 20px 56px;border:0}
+.cta-section h2{font-weight:800}
+.cta-section p{font-size:17px;color:var(--text-muted)}
+/* grass + footer, from the aionhub.io home page */
+svg.edge{display:block}.grass{background:#fff}
+footer{background:#494822;color:#fff;text-align:left;padding:0;border:0}
+footer .t{padding-top:36px;padding-bottom:8px}
+footer .big{font-size:clamp(28px,6vw,38px);font-weight:800;line-height:1.15}
+footer .y{color:#FAB44B;font-weight:700;font-size:18px}
+footer .f{padding-bottom:24px;font-size:14px;color:#fff}
+footer .f a{color:#FAB44B;font-weight:700}
+.b{transform-box:fill-box;transform-origin:bottom center;animation:sway 4s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.r{stroke-dasharray:1;animation:grow 9s ease-out infinite both}@keyframes grow{0%{stroke-dashoffset:1}45%,100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.b,.r{animation:none}}
+.callout{background:#fff!important;border:1px solid var(--border)!important}
+.callout *{color:var(--text)!important}.callout p{color:var(--text-muted)!important}
+table{min-width:0!important}
+thead th{background:transparent!important;border-bottom:0!important}
+[style*="bottom: -12px"]{display:none!important}
+#screenshots h3{font-weight:800!important}
+/* app-screen mock-ups: keep inside their box */
+.row2>div{min-width:0}
+.row2 [style*="border-radius: 14px"]{box-shadow:0 12px 32px rgba(76,54,37,.25)!important}
+@media (max-width:768px){
+  section{padding-top:52px;padding-bottom:52px}
+  .row2{grid-template-columns:1fr!important;gap:28px!important;margin-bottom:56px!important;padding-top:0!important;border-top:0!important}
+  .row2s{grid-template-columns:1fr!important}
+  .nav-inner{padding-top:4px}
+  .nav-links{display:flex!important;order:3;width:100%;margin:0;gap:18px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+  .nav-cta{margin-left:auto;font-size:14px}
+  .hero{min-height:560px}
+  .hero .shade{background:linear-gradient(180deg,rgba(20,24,30,.55),rgba(20,24,30,.78))}
+  .stats{flex-direction:column}
+}
+@media (max-width:480px){.logo{font-size:22px;gap:8px}.logo svg{width:32px;height:32px}.nav-cta{padding:0 12px;font-size:13px}}
+@media (max-width:640px){
+  .hero{padding:0}.hero-actions{align-items:stretch}.hero-actions a{max-width:none;width:100%}
+  section{padding-left:20px;padding-right:20px}
+}
 </style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 64 64" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="21" r="14" stroke-width="3.6"/><path d="M32 21V12.5" stroke-width="3.6"/><path d="M32 21l6.5 3.5" stroke-width="3.6"/><circle cx="32" cy="21" r="2.2" fill="white" stroke="none"/><path d="M14 53h36" stroke-width="3.6"/><path d="M21 53c0-5-2-8-5-10.5" stroke-width="3.1"/><path d="M21 53c0-5 3-8 5.5-9.5" stroke-width="3.1"/><path d="M32 53c0-6 0-7.5 0-4.5" stroke-width="3.1"/><path d="M32 53c0-5 3-8 6.5-9.5" stroke-width="3.1"/><path d="M43 53c0-5 2-8 5-10.5" stroke-width="3.1"/><path d="M43 53c0-5-3-8-5.5-9.5" stroke-width="3.1"/></svg>
-      </div>
-      <span class="logo-text">AION<span>Race</span></span>
-    </a>
-    <div class="nav-links">
-      <a href="#features">Features</a>
-      <a href="#ai">AI Insights</a>
-      <a href="#screenshots">Race day</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <a href="https://aionhub.io" class="nav-cta">Open AION Hub →</a>
+<nav><div class="nav-inner">
+  <a href="/" class="logo"><svg width="38" height="38" viewBox="0 0 200 200" role="img" aria-label="AION"><path d="M102.8 20.0A80 80 0 0 1 137.6 29.4" fill="none" stroke="#4E6A83" stroke-width="22"/><path d="M142.4 32.2A80 80 0 0 1 167.8 57.6" fill="none" stroke="#4E6A83" stroke-width="22"/><path d="M170.6 62.4A80 80 0 0 1 180.0 97.2" fill="none" stroke="#A9B5B4" stroke-width="22"/><path d="M180.0 102.8A80 80 0 0 1 170.6 137.6" fill="none" stroke="#A9B5B4" stroke-width="22"/><path d="M167.8 142.4A80 80 0 0 1 142.4 167.8" fill="none" stroke="#FAB44B" stroke-width="22"/><path d="M137.6 170.6A80 80 0 0 1 102.8 180.0" fill="none" stroke="#FAB44B" stroke-width="22"/><path d="M97.2 180.0A80 80 0 0 1 62.4 170.6" fill="none" stroke="#FAB44B" stroke-width="22"/><path d="M57.6 167.8A80 80 0 0 1 32.2 142.4" fill="none" stroke="#FAB44B" stroke-width="22"/><path d="M29.4 137.6A80 80 0 0 1 20.0 102.8" fill="none" stroke="#494822" stroke-width="22"/><path d="M20.0 97.2A80 80 0 0 1 29.4 62.4" fill="none" stroke="#494822" stroke-width="22"/><path d="M32.2 57.6A80 80 0 0 1 57.6 32.2" fill="none" stroke="#4C3625" stroke-width="22"/><path d="M62.4 29.4A80 80 0 0 1 97.2 20.0" fill="none" stroke="#4C3625" stroke-width="22"/><circle cx="100" cy="100" r="62" fill="none" stroke="#4C3625" stroke-width="5"/><path d="M114.0 100.0L160.0 100.0M109.9 109.9L142.4 142.4M100.0 114.0L100.0 160.0M90.1 109.9L57.6 142.4M86.0 100.0L40.0 100.0M90.1 90.1L57.6 57.6M100.0 86.0L100.0 40.0M109.9 90.1L142.4 57.6" stroke="#4C3625" stroke-width="4"/><circle cx="100" cy="100" r="14" fill="#FAB44B" stroke="#4C3625" stroke-width="5"/></svg><span>AION</span><span class="race">Race</span></a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#ai">AI Insights</a>
+    <a href="#screenshots">Race day</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
   </div>
-</nav>
+  <a href="https://aionhub.io" class="nav-cta">Open AION Hub →</a>
+</div></nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="hero-badge"><span class="hero-badge-dot"></span> Beta open — launching September 2026</div>
+<div class="hero"><img src="hero.webp" alt="Young and adult riders on a gravel road through forest and mountains at evening" fetchpriority="high"><div class="shade"></div>
+<div class="copy pad">
+  <div class="badge">Now in beta testing</div>
   <h1>Race timing that gets out of the way.<br>So <em>pedaling hard</em> can be the hard part.</h1>
   <p class="hero-sub">AION is a cloud-native race timing and management platform built for grassroots cycling events. QR-code registration with waivers and payment, live RFID timing, GPS tracking, AI race insights, and season-long standings — all in real time, on any device.</p>
   <p class="punchline">"Race timing logistics shouldn't be the hardest part of a bike race."</p>
-  <div class="hero-actions">
-    <a href="https://aionhub.io" class="btn-primary">
-      <svg width="16" height="16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="21" r="14" stroke-width="3.6"/><path d="M32 21V12.5" stroke-width="3.6"/><path d="M32 21l6.5 3.5" stroke-width="3.6"/><circle cx="32" cy="21" r="2.2" fill="currentColor" stroke="none"/><path d="M14 53h36" stroke-width="3.6"/><path d="M21 53c0-5-2-8-5-10.5" stroke-width="3.1"/><path d="M21 53c0-5 3-8 5.5-9.5" stroke-width="3.1"/><path d="M32 53c0-6 0-7.5 0-4.5" stroke-width="3.1"/><path d="M32 53c0-5 3-8 6.5-9.5" stroke-width="3.1"/><path d="M43 53c0-5 2-8 5-10.5" stroke-width="3.1"/><path d="M43 53c0-5-3-8-5.5-9.5" stroke-width="3.1"/></svg>
-      Launch AION Hub
-    </a>
-    <a href="#features" class="btn-ghost">See how it works</a>
-  </div>
-</div>
+  <div class="hero-actions"><a href="https://aionhub.io" class="btn-primary">Launch AION Hub</a><a href="#features" class="btn-ghost">See how it works</a></div>
+</div></div>
 
-<!-- STATS -->
-<section style="padding: 40px 24px; background: var(--surface);">
-  <div class="inner">
-    <div class="stats">
-      <div class="stat"><div class="stat-num">&lt;1s</div><div class="stat-label">Chip read to leaderboard</div></div>
-      <div class="stat"><div class="stat-num">Unlimited</div><div class="stat-label">Racers per event</div></div>
-      <div class="stat"><div class="stat-num">Unlimited</div><div class="stat-label">Race categories</div></div>
-      <div class="stat"><div class="stat-num">0</div><div class="stat-label">App installs required</div></div>
-    </div>
-  </div>
-</section>
+<section style="padding-top:32px;padding-bottom:32px"><div class="inner"><div class="stats">
+  <div class="stat"><div class="stat-num">&lt;1s</div><div class="stat-label">Chip read to leaderboard</div></div>
+  <div class="stat"><div class="stat-num">Unlimited</div><div class="stat-label">Racers per event</div></div>
+  <div class="stat"><div class="stat-num">Unlimited</div><div class="stat-label">Race categories</div></div>
+  <div class="stat"><div class="stat-num">0</div><div class="stat-label">App installs required</div></div>
+</div></div></section>
 
-<!-- FEATURES -->
 <section id="features">
   <div class="inner">
     <p class="section-label">Features</p>
@@ -464,9 +546,9 @@
     </div>
 
     <!-- Feature 1: Live Timing -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">01 — Live timing</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">01 — Live timing</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Real-time leaderboard.<br>Every lap, every category.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">The moment a chip crosses the line AION updates the standings — live for everyone watching. Color-coded momentum arrows show who's getting faster and who's fading. No refresh needed.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -490,7 +572,7 @@
       </div>
       <!-- Live timing mockup -->
       <div style="position: relative;">
-        <div style="background: #080d0a; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);">
+        <div style="background: #2B4257; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);">
           <!-- Header -->
           <div style="padding: 14px 18px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: space-between;">
             <div>
@@ -498,8 +580,8 @@
               <p style="font-size: 11px; color: rgba(255,255,255,0.4);">Sport CAT 2 · 12 racers</p>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
-              <span style="display: inline-flex; align-items: center; gap: 5px; background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.25); color: #22c55e; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px;">
-                <span style="width: 6px; height: 6px; background: #22c55e; border-radius: 50; display: inline-block;"></span>
+              <span style="display: inline-flex; align-items: center; gap: 5px; background: rgba(111,207,151,0.12); border: 1px solid rgba(111,207,151,0.25); color: #6FCF97; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 100px;">
+                <span style="width: 6px; height: 6px; background: #6FCF97; border-radius: 50; display: inline-block;"></span>
                 LIVE
               </span>
               <span style="font-family: monospace; font-size: 16px; font-weight: 700; color: white; letter-spacing: 1px;">24:37</span>
@@ -508,7 +590,7 @@
           <!-- Stats row -->
           <div style="display: flex; border-bottom: 1px solid rgba(255,255,255,0.07);">
             <div style="flex:1; text-align: center; padding: 10px; border-right: 1px solid rgba(255,255,255,0.07);">
-              <div style="font-size: 18px; font-weight: 700; color: #22c55e; font-family: monospace;">8</div>
+              <div style="font-size: 18px; font-weight: 700; color: #6FCF97; font-family: monospace;">8</div>
               <div style="font-size: 10px; color: rgba(255,255,255,0.35);">Leader laps</div>
             </div>
             <div style="flex:1; text-align: center; padding: 10px; border-right: 1px solid rgba(255,255,255,0.07);">
@@ -516,79 +598,79 @@
               <div style="font-size: 10px; color: rgba(255,255,255,0.35);">On course</div>
             </div>
             <div style="flex:1; text-align: center; padding: 10px;">
-              <div style="font-size: 18px; font-weight: 700; color: #fbbf24; font-family: monospace;">+0:08</div>
+              <div style="font-size: 18px; font-weight: 700; color: #A9B5B4; font-family: monospace;">+0:08</div>
               <div style="font-size: 10px; color: rgba(255,255,255,0.35);">P1 gap</div>
             </div>
           </div>
           <!-- Col headers -->
-          <div style="display: flex; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.05);">
+          <div style="display: flex; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);">
             <span style="font-size: 9px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.08em; width: 28px;">Pos</span>
             <span style="font-size: 9px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.08em; flex: 1;">Racer</span>
             <span style="font-size: 9px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.08em;">Laps</span>
             <span style="font-size: 9px; color: rgba(255,255,255,0.25); text-transform: uppercase; letter-spacing: 0.08em; margin-left: 16px; width: 60px; text-align: right;">Time</span>
           </div>
           <!-- Rows -->
-          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.05);">
-            <div style="width:22px;height:22px;border-radius:6px;background:rgba(251,191,36,0.18);color:#fbbf24;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <div style="width:22px;height:22px;border-radius:6px;background:rgba(169,181,180,0.18);color:#A9B5B4;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</div>
             <span style="font-size:13px;font-weight:500;color:white;flex:1;">Chris Miller</span>
-            <span style="color:#22c55e;font-size:11px;margin-right:6px;">↑</span>
+            <span style="color:#6FCF97;font-size:11px;margin-right:6px;">↑</span>
             <span style="font-size:11px;color:rgba(255,255,255,0.4);width:20px;text-align:center;">8</span>
-            <span style="font-size:12px;font-weight:600;color:#22c55e;font-family:monospace;width:60px;text-align:right;">24:12</span>
+            <span style="font-size:12px;font-weight:600;color:#6FCF97;font-family:monospace;width:60px;text-align:right;">24:12</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.05);background:rgba(34,197,94,0.04);">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.06);background:rgba(111,207,151,0.04);">
             <div style="width:22px;height:22px;border-radius:6px;background:rgba(209,213,219,0.12);color:#d1d5db;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</div>
             <span style="font-size:13px;font-weight:500;color:white;flex:1;">David Clarke</span>
-            <span style="color:#22c55e;font-size:11px;margin-right:6px;">↑</span>
+            <span style="color:#6FCF97;font-size:11px;margin-right:6px;">↑</span>
             <span style="font-size:11px;color:rgba(255,255,255,0.4);width:20px;text-align:center;">8</span>
-            <span style="font-size:12px;font-weight:600;color:#22c55e;font-family:monospace;width:60px;text-align:right;">+0:08</span>
+            <span style="font-size:12px;font-weight:600;color:#6FCF97;font-family:monospace;width:60px;text-align:right;">+0:08</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.05);">
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
             <div style="width:22px;height:22px;border-radius:6px;background:rgba(249,115,22,0.12);color:#f97316;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</div>
             <span style="font-size:13px;font-weight:500;color:white;flex:1;">Ben Foster</span>
             <span style="color:rgba(255,255,255,0.2);font-size:11px;margin-right:6px;">→</span>
             <span style="font-size:11px;color:rgba(255,255,255,0.4);width:20px;text-align:center;">7</span>
             <span style="font-size:12px;color:rgba(255,255,255,0.5);font-family:monospace;width:60px;text-align:right;">+0:45</span>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.05);">
-            <div style="width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.3);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">4</div>
+          <div style="display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid rgba(255,255,255,0.06);">
+            <div style="width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.3);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;">4</div>
             <span style="font-size:13px;font-weight:500;color:rgba(255,255,255,0.75);flex:1;">Mike Johnson</span>
             <span style="color:#ef4444;font-size:11px;margin-right:6px;">↓</span>
             <span style="font-size:11px;color:rgba(255,255,255,0.4);width:20px;text-align:center;">7</span>
             <span style="font-size:12px;color:rgba(255,255,255,0.4);font-family:monospace;width:60px;text-align:right;">+1:12</span>
           </div>
           <!-- AI strip -->
-          <div style="padding: 10px 16px; background: rgba(34,197,94,0.07); border-top: 1px solid rgba(34,197,94,0.12);">
-            <p style="font-size: 11px; color: #22c55e; font-weight: 600; margin-bottom: 3px;">✦ AION Intel — live prediction</p>
+          <div style="padding: 10px 16px; background: rgba(111,207,151,0.07); border-top: 1px solid rgba(111,207,151,0.12);">
+            <p style="font-size: 11px; color: #6FCF97; font-weight: 600; margin-bottom: 3px;">✦ AION Intel — live prediction</p>
             <p style="font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5;">Clarke closing fast — 3 consecutive faster laps. Projected to close the gap by lap 10. Watch this battle.</p>
           </div>
         </div>
         <!-- Replace image placeholder -->
-        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #22c55e; font-weight: 500;">
+        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(111,207,151,0.1); border: 1px solid rgba(111,207,151,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #6FCF97; font-weight: 500;">
           
         </div>
       </div>
     </div>
 
     <!-- Feature 2: AION Spoke -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <!-- Spoke mockup left -->
       <div style="position: relative;">
-        <div style="background: #080d0a; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4); padding: 24px;">
-          <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #22c55e; margin-bottom: 6px;">✦ AION Spoke</div>
+        <div style="background: #2B4257; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4); padding: 24px;">
+          <div style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #6FCF97; margin-bottom: 6px;">✦ AION Spoke</div>
           <div style="font-size: 18px; font-weight: 600; color: white; margin-bottom: 4px;">Alex Rivera</div>
           <div style="font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 18px;">Junior Elite · Lakeside Short Track #3 · 26 Apr 2026</div>
           <!-- Stats -->
           <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 18px;">
-            <div style="background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.15); border-radius: 8px; padding: 12px; text-align: center;">
-              <div style="font-size: 22px; font-weight: 700; color: #fbbf24; font-family: monospace;">P1</div>
+            <div style="background: rgba(111,207,151,0.08); border: 1px solid rgba(111,207,151,0.15); border-radius: 8px; padding: 12px; text-align: center;">
+              <div style="font-size: 22px; font-weight: 700; color: #A9B5B4; font-family: monospace;">P1</div>
               <div style="font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px;">Finish</div>
             </div>
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center;">
+            <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center;">
               <div style="font-size: 22px; font-weight: 700; color: white; font-family: monospace;">8</div>
               <div style="font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px;">Laps</div>
             </div>
-            <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center;">
-              <div style="font-size: 18px; font-weight: 700; color: #22c55e; font-family: monospace;">3:04</div>
+            <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center;">
+              <div style="font-size: 18px; font-weight: 700; color: #6FCF97; font-family: monospace;">3:04</div>
               <div style="font-size: 10px; color: rgba(255,255,255,0.35); margin-top: 2px;">Best lap</div>
             </div>
           </div>
@@ -601,27 +683,27 @@
           <div>
             <p style="font-size: 11px; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;">Lap trend</p>
             <svg width="100%" height="40" viewBox="0 0 340 40" xmlns="http://www.w3.org/2000/svg">
-              <polyline points="0,32 48,28 96,24 144,26 192,16 240,18 288,12 336,8" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="336" cy="8" r="3.5" fill="#22c55e"/>
+              <polyline points="0,32 48,28 96,24 144,26 192,16 240,18 288,12 336,8" fill="none" stroke="#6FCF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="336" cy="8" r="3.5" fill="#6FCF97"/>
               <text x="0" y="40" font-size="9" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L1</text>
               <text x="288" y="40" font-size="9" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L8</text>
             </svg>
-            <p style="font-size: 11px; color: #22c55e; margin-top: 4px;">↑ Getting faster every lap — best lap on final lap</p>
+            <p style="font-size: 11px; color: #6FCF97; margin-top: 4px;">↑ Getting faster every lap — best lap on final lap</p>
           </div>
           <!-- Share -->
-          <div style="margin-top: 16px; padding: 10px; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; text-align: center; cursor: pointer;">
-            <span style="font-size: 13px; font-weight: 600; color: #22c55e;">Share your race →</span>
+          <div style="margin-top: 16px; padding: 10px; background: rgba(111,207,151,0.08); border: 1px solid rgba(111,207,151,0.2); border-radius: 8px; text-align: center; cursor: pointer;">
+            <span style="font-size: 13px; font-weight: 600; color: #6FCF97;">Share your race →</span>
           </div>
         </div>
-        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #22c55e; font-weight: 500;">
+        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(111,207,151,0.1); border: 1px solid rgba(111,207,151,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #6FCF97; font-weight: 500;">
           
         </div>
       </div>
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">02 — AION Spoke</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">02 — AION Spoke</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Every racer gets<br>their own story.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">Powered by Google Gemini and Anthropic's Claude, AION Spoke generates a personal post-race insight for every single racer — not just the podium. Their position, their battles, their lap trend, their moment. Content they'll actually want to share.</p>
-        <div style="background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15); border-radius: 10px; padding: 16px; margin-bottom: 16px;">
+        <div class="callout" style="border-radius: 10px; padding: 16px; margin-bottom: 16px;">
           <p style="font-size: 12px; color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.7;">"Parents were sharing the Spoke cards on Facebook before the podium ceremony was even finished."</p>
           <p style="font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 8px;">— Beta tester, Lakeside Short Track series</p>
         </div>
@@ -643,9 +725,9 @@
     </div>
 
     <!-- Feature 3: Series standings -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">03 — Series standings</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">03 — Series standings</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Points calculate<br>themselves. Go home.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">The moment you click Finish Race, AION calculates points for every racer in every category and updates the championship standings automatically. No spreadsheets. No Sunday night admin. Just results.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -665,35 +747,35 @@
       </div>
       <!-- Series mockup -->
       <div style="position: relative;">
-        <div style="background: #080d0a; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);">
+        <div style="background: #2B4257; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4);">
           <div style="padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.07);">
             <p style="font-size: 13px; font-weight: 600; color: white; margin-bottom: 2px;">Ridgeline 2026 XC Series</p>
             <p style="font-size: 11px; color: rgba(255,255,255,0.4);">Sport Men 35-49 · 4 races completed · 2 remaining</p>
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;">
             <thead>
-              <tr style="background:rgba(255,255,255,0.03);">
+              <tr style="background:rgba(255,255,255,0.06);">
                 <th style="text-align:left;padding:8px 16px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.06em;">Racer</th>
                 <th style="text-align:center;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">R1</th>
                 <th style="text-align:center;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">R2</th>
                 <th style="text-align:center;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">R3</th>
                 <th style="text-align:center;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">R4</th>
-                <th style="text-align:right;padding:8px 16px;color:#22c55e;font-size:10px;font-weight:600;">Total</th>
+                <th style="text-align:right;padding:8px 16px;color:#6FCF97;font-size:10px;font-weight:600;">Total</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);">
                 <td style="padding:10px 16px;display:flex;align-items:center;gap:8px;">
-                  <span style="width:20px;height:20px;background:rgba(251,191,36,0.18);color:#fbbf24;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">1</span>
+                  <span style="width:20px;height:20px;background:rgba(169,181,180,0.18);color:#A9B5B4;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">1</span>
                   <span style="font-weight:500;color:white;">Chris Miller</span>
                 </td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">25</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">22</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">25</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">20</td>
-                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#22c55e;font-size:15px;">92</td>
+                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#6FCF97;font-size:15px;">92</td>
               </tr>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);background:rgba(34,197,94,0.03);">
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);background:rgba(111,207,151,0.03);">
                 <td style="padding:10px 16px;display:flex;align-items:center;gap:8px;">
                   <span style="width:20px;height:20px;background:rgba(209,213,219,0.1);color:#d1d5db;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">2</span>
                   <span style="font-weight:500;color:white;">David Clarke</span>
@@ -702,9 +784,9 @@
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">25</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">18</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">22</td>
-                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#22c55e;font-size:15px;">87</td>
+                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#6FCF97;font-size:15px;">87</td>
               </tr>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);">
                 <td style="padding:10px 16px;display:flex;align-items:center;gap:8px;">
                   <span style="width:20px;height:20px;background:rgba(249,115,22,0.1);color:#f97316;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">3</span>
                   <span style="font-weight:500;color:white;">Ben Foster</span>
@@ -713,65 +795,65 @@
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">20</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">22</td>
                 <td style="text-align:center;padding:10px 8px;color:rgba(255,255,255,0.7);">18</td>
-                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#22c55e;font-size:15px;">78</td>
+                <td style="text-align:right;padding:10px 16px;font-weight:700;color:#6FCF97;font-size:15px;">78</td>
               </tr>
             </tbody>
           </table>
-          <div style="padding:10px 16px;background:rgba(255,255,255,0.02);border-top:1px solid rgba(255,255,255,0.05);">
+          <div style="padding:10px 16px;background:rgba(255,255,255,0.06);border-top:1px solid rgba(255,255,255,0.06);">
             <p style="font-size:10px;color:rgba(255,255,255,0.25);">Points calculated automatically after each race · Updated live · 2 races remaining</p>
           </div>
         </div>
-        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #22c55e; font-weight: 500;">
+        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(111,207,151,0.1); border: 1px solid rgba(111,207,151,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #6FCF97; font-weight: 500;">
           
         </div>
       </div>
     </div>
 
     <!-- Feature 4: GPS tracking -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;">
       <!-- GPS mockup -->
       <div style="position: relative;">
-        <div style="background: #080d0a; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4); padding: 20px;">
+        <div style="background: #2B4257; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); overflow: hidden; box-shadow: 0 24px 64px rgba(0,0,0,0.4); padding: 20px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
             <div>
               <p style="font-size:13px;font-weight:600;color:white;margin-bottom:2px;">Live GPS Tracking</p>
               <p style="font-size:11px;color:rgba(255,255,255,0.4);">Lakeside Short Track #3 · 7 racers on course</p>
             </div>
-            <span style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);color:#22c55e;font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;">● LIVE MAP</span>
+            <span style="background:rgba(111,207,151,0.12);border:1px solid rgba(111,207,151,0.25);color:#6FCF97;font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;">● LIVE MAP</span>
           </div>
           <!-- Fake map -->
-          <div style="background:#0d1a10;border-radius:10px;height:160px;border:1px solid rgba(255,255,255,0.07);position:relative;overflow:hidden;margin-bottom:14px;">
+          <div style="background:#3A5670;border-radius:10px;height:160px;border:1px solid rgba(255,255,255,0.07);position:relative;overflow:hidden;margin-bottom:14px;">
             <svg width="100%" height="160" viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
               <!-- Course outline -->
-              <path d="M40,80 Q80,20 160,30 Q240,40 300,80 Q320,110 280,130 Q200,150 120,140 Q60,130 40,80" fill="none" stroke="rgba(34,197,94,0.2)" stroke-width="2" stroke-dasharray="6,4"/>
+              <path d="M40,80 Q80,20 160,30 Q240,40 300,80 Q320,110 280,130 Q200,150 120,140 Q60,130 40,80" fill="none" stroke="rgba(111,207,151,0.2)" stroke-width="2" stroke-dasharray="6,4"/>
               <!-- Racer dots -->
-              <circle cx="85" cy="40" r="6" fill="#22c55e"/><text x="94" y="44" font-size="9" fill="white" font-family="sans-serif">101</text>
-              <circle cx="175" cy="32" r="6" fill="#fbbf24"/><text x="184" y="36" font-size="9" fill="white" font-family="sans-serif">102</text>
-              <circle cx="265" cy="68" r="6" fill="#60a5fa"/><text x="274" y="72" font-size="9" fill="white" font-family="sans-serif">103</text>
+              <circle cx="85" cy="40" r="6" fill="#6FCF97"/><text x="94" y="44" font-size="9" fill="white" font-family="sans-serif">101</text>
+              <circle cx="175" cy="32" r="6" fill="#A9B5B4"/><text x="184" y="36" font-size="9" fill="white" font-family="sans-serif">102</text>
+              <circle cx="265" cy="68" r="6" fill="#9DB8D2"/><text x="274" y="72" font-size="9" fill="white" font-family="sans-serif">103</text>
               <circle cx="295" cy="105" r="6" fill="#f97316"/><text x="304" y="109" font-size="9" fill="white" font-family="sans-serif">104</text>
               <circle cx="210" cy="142" r="6" fill="#a78bfa"/><text x="219" y="146" font-size="9" fill="white" font-family="sans-serif">105</text>
               <circle cx="115" cy="137" r="6" fill="#fb7185"/><text x="124" y="141" font-size="9" fill="white" font-family="sans-serif">106</text>
               <!-- Start/finish -->
-              <rect x="30" y="70" width="18" height="20" rx="2" fill="rgba(34,197,94,0.3)" stroke="#22c55e" stroke-width="1"/>
-              <text x="34" y="83" font-size="8" fill="#22c55e" font-family="sans-serif">S/F</text>
+              <rect x="30" y="70" width="18" height="20" rx="2" fill="rgba(111,207,151,0.3)" stroke="#6FCF97" stroke-width="1"/>
+              <text x="34" y="83" font-size="8" fill="#6FCF97" font-family="sans-serif">S/F</text>
             </svg>
           </div>
           <!-- Racer list -->
           <div style="display:flex;flex-direction:column;gap:6px;">
-            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:6px;">
-              <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;"></div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.06);border-radius:6px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#6FCF97;flex-shrink:0;"></div>
               <span style="font-size:12px;color:white;flex:1;">Alex Rivera · #101</span>
               <span style="font-size:11px;color:rgba(255,255,255,0.4);">Lap 6</span>
-              <span style="font-size:11px;color:#22c55e;font-family:monospace;">↑ Fast</span>
+              <span style="font-size:11px;color:#6FCF97;font-family:monospace;">↑ Fast</span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:6px;">
-              <div style="width:8px;height:8px;border-radius:50%;background:#fbbf24;flex-shrink:0;"></div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.06);border-radius:6px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#A9B5B4;flex-shrink:0;"></div>
               <span style="font-size:12px;color:white;flex:1;">Tyler Brooks · #102</span>
               <span style="font-size:11px;color:rgba(255,255,255,0.4);">Lap 6</span>
-              <span style="font-size:11px;color:#fbbf24;font-family:monospace;">→ Steady</span>
+              <span style="font-size:11px;color:#A9B5B4;font-family:monospace;">→ Steady</span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:6px;">
-              <div style="width:8px;height:8px;border-radius:50%;background:#60a5fa;flex-shrink:0;"></div>
+            <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(255,255,255,0.06);border-radius:6px;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#9DB8D2;flex-shrink:0;"></div>
               <span style="font-size:12px;color:white;flex:1;">Sofia Park · #103</span>
               <span style="font-size:11px;color:rgba(255,255,255,0.4);">Lap 5</span>
               <span style="font-size:11px;color:#ef4444;font-family:monospace;">↓ Slowing</span>
@@ -779,17 +861,17 @@
           </div>
           <p style="font-size:10px;color:rgba(255,255,255,0.25);margin-top:10px;">Racer opt-in via QR at start line · No app install needed</p>
         </div>
-        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #22c55e; font-weight: 500;">
+        <div style="position: absolute; bottom: -12px; right: -12px; background: rgba(111,207,151,0.1); border: 1px solid rgba(111,207,151,0.2); border-radius: 8px; padding: 6px 12px; font-size: 11px; color: #6FCF97; font-weight: 500;">
           
         </div>
       </div>
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">04 — Live GPS tracking</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">04 — Live GPS tracking</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Every racer on the map.<br>In real time.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">Racers scan a QR code at the start line — no app install, no sign-up. Their phone starts broadcasting position to the live map. Staff watch from anywhere. Parents follow their rider. No one needs to ask "where are they?"</p>
-        <div style="background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15); border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start;">
-          <div style="width: 32px; height: 32px; background: rgba(34,197,94,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M17 14h3v3M14 17h3v3"/></svg>
+        <div class="callout" style="border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: flex-start;">
+          <div style="width: 32px; height: 32px; background: rgba(111,207,151,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6FCF97" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M17 14h3v3M14 17h3v3"/></svg>
           </div>
           <div>
             <p style="font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 3px;">QR at the start line</p>
@@ -816,9 +898,9 @@
 
 
     <!-- Feature 5: AION Word - Race Narrative -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px; padding-top: 80px; border-top: 1px solid rgba(255,255,255,0.07);">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px; padding-top: 80px; border-top: 1px solid rgba(255,255,255,0.07);">
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">05 — AION Word</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">05 — AION Word</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">The race story every promoter wishes they had time to write.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">AION Word generates a full race narrative the moment you click Finish — mentioning every single racer by name. The battles, the surges, the surprise results. Post it on social, email it to participants, or publish it on your results page.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -828,34 +910,34 @@
         </div>
       </div>
       <div style="position:relative;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:24px;">
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:24px;">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
             <div>
-              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#22c55e;margin-bottom:4px;">✦ AION Word</div>
+              <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#6FCF97;margin-bottom:4px;">✦ AION Word</div>
               <div style="font-size:15px;font-weight:600;color:white;">Lakeside Short Track #3</div>
               <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Race report · 26 Apr 2026</div>
             </div>
-            <div style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:8px 12px;text-align:center;">
-              <div style="font-size:18px;font-weight:700;color:#22c55e;">40</div>
+            <div style="background:rgba(111,207,151,0.1);border:1px solid rgba(111,207,151,0.2);border-radius:8px;padding:8px 12px;text-align:center;">
+              <div style="font-size:18px;font-weight:700;color:#6FCF97;">40</div>
               <div style="font-size:10px;color:rgba(255,255,255,0.35);">Racers named</div>
             </div>
           </div>
-          <div style="background:rgba(255,255,255,0.03);border-radius:10px;padding:16px;margin-bottom:14px;border-left:3px solid #22c55e;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:10px;padding:16px;margin-bottom:14px;border-left:3px solid #6FCF97;">
             <p style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;font-style:italic;">"What an afternoon at Lakeside Short Track. The Pro/Elite field delivered from the opening lap, with Tyler Nash setting a blistering early pace that had the crowd buzzing. Behind him, Marcus Bell and Kade Holloway staged a relentless two-lap battle through the technical switchbacks — never more than four seconds apart from lap two all the way to the wire. Nash took the win, but Bell's charge to the line was the moment of the race.</p>
             <p style="font-size:13px;color:rgba(255,255,255,0.8);line-height:1.75;font-style:italic;margin-top:10px;">In the Junior Elite category, Alex Rivera showed why he's one to watch — consistent lap times from start to finish and a composed win that belied his age. The crowd saved their biggest cheers for the Youth category, where 9-year-old Sofia Park crossed the line first in a race that had every parent on their feet..."</p>
           </div>
           <div style="display:flex;gap:8px;">
-            <div style="flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;text-align:center;">
+            <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;text-align:center;">
               <div style="font-size:13px;font-weight:600;color:white;">8</div>
               <div style="font-size:10px;color:rgba(255,255,255,0.35);">Categories covered</div>
             </div>
-            <div style="flex:1;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;text-align:center;">
-              <div style="font-size:13px;font-weight:600;color:#22c55e;">~12s</div>
+            <div style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;text-align:center;">
+              <div style="font-size:13px;font-weight:600;color:#6FCF97;">~12s</div>
               <div style="font-size:10px;color:rgba(255,255,255,0.35);">Generation time</div>
             </div>
-            <div style="flex:1;background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;">
-              <div style="font-size:13px;font-weight:600;color:#22c55e;">Share →</div>
-              <div style="font-size:10px;color:rgba(34,197,94,0.6);">Public link</div>
+            <div style="flex:1;background:rgba(111,207,151,0.08);border:1px solid rgba(111,207,151,0.2);border-radius:8px;padding:10px;text-align:center;cursor:pointer;">
+              <div style="font-size:13px;font-weight:600;color:#6FCF97;">Share →</div>
+              <div style="font-size:10px;color:rgba(111,207,151,0.6);">Public link</div>
             </div>
           </div>
         </div>
@@ -864,20 +946,20 @@
     </div>
 
     <!-- Feature 6: Lap times & results -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <!-- Results mockup -->
       <div style="position:relative;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);">
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);">
           <div style="padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;align-items:center;justify-content:space-between;">
             <div>
               <p style="font-size:13px;font-weight:600;color:white;margin-bottom:2px;">Race Results — Expert CAT 1 (35-49)</p>
               <p style="font-size:11px;color:rgba(255,255,255,0.4);">Lakeside Short Track #3 · 8 laps · Final</p>
             </div>
-            <span style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2);color:#22c55e;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;">✓ Final</span>
+            <span style="background:rgba(111,207,151,0.1);border:1px solid rgba(111,207,151,0.2);color:#6FCF97;font-size:11px;font-weight:600;padding:3px 10px;border-radius:100px;">✓ Final</span>
           </div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;">
             <thead>
-              <tr style="background:rgba(255,255,255,0.03);">
+              <tr style="background:rgba(255,255,255,0.06);">
                 <th style="text-align:center;padding:8px 12px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;width:36px;">Pos</th>
                 <th style="text-align:left;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">Racer</th>
                 <th style="text-align:center;padding:8px 8px;color:rgba(255,255,255,0.3);font-size:10px;font-weight:500;">Laps</th>
@@ -886,64 +968,64 @@
               </tr>
             </thead>
             <tbody>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);">
-                <td style="padding:10px 12px;text-align:center;"><span style="width:22px;height:22px;background:rgba(251,191,36,0.18);color:#fbbf24;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">1</span></td>
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:10px 12px;text-align:center;"><span style="width:22px;height:22px;background:rgba(169,181,180,0.18);color:#A9B5B4;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">1</span></td>
                 <td style="padding:10px 8px;font-weight:500;color:white;">Chris Mercer</td>
                 <td style="padding:10px 8px;text-align:center;color:rgba(255,255,255,0.7);">8</td>
-                <td style="padding:10px 8px;text-align:right;color:#22c55e;font-family:monospace;">3:42</td>
+                <td style="padding:10px 8px;text-align:right;color:#6FCF97;font-family:monospace;">3:42</td>
                 <td style="padding:10px 12px;text-align:right;font-weight:600;color:white;font-family:monospace;">31:18</td>
               </tr>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);">
                 <td style="padding:10px 12px;text-align:center;"><span style="width:22px;height:22px;background:rgba(209,213,219,0.1);color:#d1d5db;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">2</span></td>
                 <td style="padding:10px 8px;font-weight:500;color:white;">David Saunders</td>
                 <td style="padding:10px 8px;text-align:center;color:rgba(255,255,255,0.7);">8</td>
-                <td style="padding:10px 8px;text-align:right;color:#22c55e;font-family:monospace;">3:45</td>
+                <td style="padding:10px 8px;text-align:right;color:#6FCF97;font-family:monospace;">3:45</td>
                 <td style="padding:10px 12px;text-align:right;font-weight:600;color:white;font-family:monospace;">+0:22</td>
               </tr>
-              <tr style="border-top:1px solid rgba(255,255,255,0.05);">
+              <tr style="border-top:1px solid rgba(255,255,255,0.06);">
                 <td style="padding:10px 12px;text-align:center;"><span style="width:22px;height:22px;background:rgba(249,115,22,0.1);color:#f97316;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;">3</span></td>
                 <td style="padding:10px 8px;font-weight:500;color:white;">Paul Kimura</td>
                 <td style="padding:10px 8px;text-align:center;color:rgba(255,255,255,0.7);">8</td>
-                <td style="padding:10px 8px;text-align:right;color:#22c55e;font-family:monospace;">3:51</td>
+                <td style="padding:10px 8px;text-align:right;color:#6FCF97;font-family:monospace;">3:51</td>
                 <td style="padding:10px 12px;text-align:right;font-weight:600;color:white;font-family:monospace;">+1:04</td>
               </tr>
             </tbody>
           </table>
           <!-- Lap time breakdown -->
-          <div style="padding:12px 18px;border-top:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.02);">
+          <div style="padding:12px 18px;border-top:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.06);">
             <p style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Chris Mercer — lap breakdown</p>
             <div style="display:flex;gap:4px;align-items:flex-end;height:36px;">
               <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;">
-                <div style="width:100%;background:rgba(34,197,94,0.3);border-radius:2px 2px 0 0;" style="height:20px;"></div>
+                <div style="width:100%;background:rgba(111,207,151,0.3);border-radius:2px 2px 0 0;" style="height:20px;"></div>
                 <span style="font-size:8px;color:rgba(255,255,255,0.3);">L1</span>
               </div>
               <!-- Lap bars using inline SVG for accurate heights -->
               <svg width="100%" height="44" viewBox="0 0 280 44" xmlns="http://www.w3.org/2000/svg">
-                <rect x="0"   y="12" width="28" height="28" rx="2" fill="rgba(34,197,94,0.35)"/>
-                <rect x="32"  y="18" width="28" height="22" rx="2" fill="rgba(34,197,94,0.35)"/>
-                <rect x="64"  y="14" width="28" height="26" rx="2" fill="rgba(34,197,94,0.35)"/>
-                <rect x="96"  y="16" width="28" height="24" rx="2" fill="rgba(34,197,94,0.35)"/>
-                <rect x="128" y="8"  width="28" height="32" rx="2" fill="#22c55e"/>
-                <rect x="160" y="10" width="28" height="30" rx="2" fill="rgba(34,197,94,0.5)"/>
-                <rect x="192" y="6"  width="28" height="34" rx="2" fill="#22c55e"/>
-                <rect x="224" y="4"  width="28" height="36" rx="2" fill="#22c55e"/>
+                <rect x="0"   y="12" width="28" height="28" rx="2" fill="rgba(111,207,151,0.35)"/>
+                <rect x="32"  y="18" width="28" height="22" rx="2" fill="rgba(111,207,151,0.35)"/>
+                <rect x="64"  y="14" width="28" height="26" rx="2" fill="rgba(111,207,151,0.35)"/>
+                <rect x="96"  y="16" width="28" height="24" rx="2" fill="rgba(111,207,151,0.35)"/>
+                <rect x="128" y="8"  width="28" height="32" rx="2" fill="#6FCF97"/>
+                <rect x="160" y="10" width="28" height="30" rx="2" fill="rgba(111,207,151,0.5)"/>
+                <rect x="192" y="6"  width="28" height="34" rx="2" fill="#6FCF97"/>
+                <rect x="224" y="4"  width="28" height="36" rx="2" fill="#6FCF97"/>
                 <text x="0"   y="42" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L1</text>
                 <text x="32"  y="42" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L2</text>
                 <text x="64"  y="42" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L3</text>
                 <text x="96"  y="42" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L4</text>
-                <text x="128" y="42" font-size="8" fill="#22c55e"               font-family="sans-serif">L5</text>
+                <text x="128" y="42" font-size="8" fill="#6FCF97"               font-family="sans-serif">L5</text>
                 <text x="160" y="42" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L6</text>
-                <text x="192" y="42" font-size="8" fill="#22c55e"               font-family="sans-serif">L7</text>
-                <text x="224" y="42" font-size="8" fill="#22c55e"               font-family="sans-serif">L8</text>
+                <text x="192" y="42" font-size="8" fill="#6FCF97"               font-family="sans-serif">L7</text>
+                <text x="224" y="42" font-size="8" fill="#6FCF97"               font-family="sans-serif">L8</text>
               </svg>
             </div>
-            <p style="font-size:10px;color:#22c55e;margin-top:4px;">↑ Fastest laps in second half — strong finish</p>
+            <p style="font-size:10px;color:#6FCF97;margin-top:4px;">↑ Fastest laps in second half — strong finish</p>
           </div>
         </div>
         
       </div>
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">06 — Lap times & results</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">06 — Lap times & results</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Every lap, every racer.<br>Full picture.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">AION captures every lap time from every chip read — not just the final result. You can see exactly how each racer progressed through the race, which lap was their best, and whether they faded or finished strong.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -956,9 +1038,9 @@
     </div>
 
     <!-- Feature 7: Battle card -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">07 — Battle detection</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">07 — Battle detection</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Know where the race<br>is actually happening.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">When two racers are within seconds of each other, AION flags it as a live battle. You know exactly where to look, what the gap is, and who has the momentum. Spectators see it too — on their phones, in real time.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -970,25 +1052,25 @@
       </div>
       <!-- Battle card mockup -->
       <div style="position:relative;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:20px;">
-          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#fbbf24;margin-bottom:14px;display:flex;align-items:center;gap:6px;">
-            <span style="width:6px;height:6px;background:#fbbf24;border-radius:50%;display:inline-block;"></span>
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:20px;">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:#A9B5B4;margin-bottom:14px;display:flex;align-items:center;gap:6px;">
+            <span style="width:6px;height:6px;background:#A9B5B4;border-radius:50%;display:inline-block;"></span>
             Live battle detected — Sport CAT 2
           </div>
           <!-- Battle card -->
-          <div style="background:rgba(251,191,36,0.05);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:18px;margin-bottom:14px;">
+          <div style="background:rgba(169,181,180,0.05);border:1px solid rgba(169,181,180,0.2);border-radius:12px;padding:18px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
               <!-- Racer 1 -->
               <div style="text-align:center;flex:1;">
-                <div style="width:36px;height:36px;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#22c55e;margin:0 auto 6px;">P2</div>
+                <div style="width:36px;height:36px;background:rgba(111,207,151,0.15);border:1px solid rgba(111,207,151,0.3);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#6FCF97;margin:0 auto 6px;">P2</div>
                 <div style="font-size:13px;font-weight:600;color:white;">Chris Mercer</div>
                 <div style="font-size:10px;color:rgba(255,255,255,0.4);">#109</div>
-                <div style="font-size:11px;color:#22c55e;margin-top:4px;">↑ Getting faster</div>
+                <div style="font-size:11px;color:#6FCF97;margin-top:4px;">↑ Getting faster</div>
               </div>
               <!-- Gap -->
               <div style="text-align:center;padding:0 16px;">
                 <div style="font-size:10px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;">Gap</div>
-                <div style="font-size:22px;font-weight:700;color:#fbbf24;font-family:monospace;">0:06</div>
+                <div style="font-size:22px;font-weight:700;color:#A9B5B4;font-family:monospace;">0:06</div>
                 <div style="font-size:10px;color:rgba(255,255,255,0.35);margin-top:4px;">Lap 6 of 8</div>
               </div>
               <!-- Racer 2 -->
@@ -1003,19 +1085,19 @@
             <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:12px;">
               <p style="font-size:10px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Gap trend — last 4 laps</p>
               <svg width="100%" height="28" viewBox="0 0 280 28" xmlns="http://www.w3.org/2000/svg">
-                <polyline points="0,4 70,8 140,14 210,20 280,24" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="280" cy="24" r="3" fill="#fbbf24"/>
+                <polyline points="0,4 70,8 140,14 210,20 280,24" fill="none" stroke="#A9B5B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="280" cy="24" r="3" fill="#A9B5B4"/>
                 <text x="0"   y="28" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L3</text>
                 <text x="63"  y="28" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L4</text>
                 <text x="133" y="28" font-size="8" fill="rgba(255,255,255,0.25)" font-family="sans-serif">L5</text>
-                <text x="203" y="28" font-size="8" fill="#fbbf24"               font-family="sans-serif">L6</text>
+                <text x="203" y="28" font-size="8" fill="#A9B5B4"               font-family="sans-serif">L6</text>
               </svg>
-              <p style="font-size:11px;color:#fbbf24;margin-top:4px;">Gap closing — was 0:18 at lap 3, now 0:06</p>
+              <p style="font-size:11px;color:#A9B5B4;margin-top:4px;">Gap closing — was 0:18 at lap 3, now 0:06</p>
             </div>
           </div>
           <!-- AI prediction -->
-          <div style="background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:10px;padding:12px;">
-            <p style="font-size:11px;color:#22c55e;font-weight:600;margin-bottom:4px;">✦ AION Intel — battle prediction</p>
+          <div style="background:rgba(111,207,151,0.06);border:1px solid rgba(111,207,151,0.15);border-radius:10px;padding:12px;">
+            <p style="font-size:11px;color:#6FCF97;font-weight:600;margin-bottom:4px;">✦ AION Intel — battle prediction</p>
             <p style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.6;">At current closing rate, Mercer could take P2 on lap 7. Saunders will need a response on the next lap to hold position. Watch the technical section.</p>
           </div>
         </div>
@@ -1024,20 +1106,20 @@
     </div>
 
     <!-- Feature 8: Social card -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 40px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 40px;">
       <!-- Social card mockup -->
       <div style="position:relative;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:24px;">
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:24px;">
           <!-- Card designed to look shareable -->
-          <div style="background:linear-gradient(135deg,#0e1a10 0%,#0a1a0c 100%);border-radius:12px;border:1px solid rgba(34,197,94,0.2);padding:20px;position:relative;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,#3A5670 0%,#233A4E 100%);border-radius:12px;border:1px solid rgba(111,207,151,0.2);padding:20px;position:relative;overflow:hidden;">
             <!-- Background pattern -->
             <svg style="position:absolute;top:0;right:0;opacity:0.06;" width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="150" cy="50" r="80" fill="none" stroke="#22c55e" stroke-width="40"/>
+              <circle cx="150" cy="50" r="80" fill="none" stroke="#6FCF97" stroke-width="40"/>
             </svg>
             <!-- Logo -->
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px;">
-              <div style="width:18px;height:18px;background:#22c55e;border-radius:4px;display:flex;align-items:center;justify-content:center;">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#030804" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <div style="width:18px;height:18px;background:#6FCF97;border-radius:4px;display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#16293A" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
               </div>
               <span style="font-size:12px;font-weight:600;color:white;">AION</span>
               <span style="font-size:10px;color:rgba(255,255,255,0.4);">· Spoke</span>
@@ -1049,8 +1131,8 @@
             </div>
             <!-- Big P1 -->
             <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
-              <div style="background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:12px 18px;text-align:center;">
-                <div style="font-size:32px;font-weight:800;color:#fbbf24;line-height:1;font-family:monospace;">P1</div>
+              <div style="background:rgba(169,181,180,0.15);border:1px solid rgba(169,181,180,0.3);border-radius:12px;padding:12px 18px;text-align:center;">
+                <div style="font-size:32px;font-weight:800;color:#A9B5B4;line-height:1;font-family:monospace;">P1</div>
                 <div style="font-size:10px;color:rgba(255,255,255,0.4);margin-top:2px;">of 6</div>
               </div>
               <div style="flex:1;">
@@ -1064,7 +1146,7 @@
                 </div>
                 <div style="display:flex;justify-content:space-between;">
                   <span style="font-size:11px;color:rgba(255,255,255,0.4);">Best lap</span>
-                  <span style="font-size:12px;font-weight:600;color:#22c55e;font-family:monospace;">3:04 ★</span>
+                  <span style="font-size:12px;font-weight:600;color:#6FCF97;font-family:monospace;">3:04 ★</span>
                 </div>
               </div>
             </div>
@@ -1076,27 +1158,27 @@
             <div style="margin-bottom:14px;">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;">
                 <span style="font-size:10px;color:rgba(255,255,255,0.3);">Lap trend</span>
-                <span style="font-size:10px;color:#22c55e;">↑ Fastest on final lap</span>
+                <span style="font-size:10px;color:#6FCF97;">↑ Fastest on final lap</span>
               </div>
               <svg width="100%" height="22" viewBox="0 0 280 22" xmlns="http://www.w3.org/2000/svg">
-                <polyline points="0,18 40,15 80,12 120,14 160,9 200,10 240,6 280,3" fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="280" cy="3" r="3" fill="#22c55e"/>
+                <polyline points="0,18 40,15 80,12 120,14 160,9 200,10 240,6 280,3" fill="none" stroke="#6FCF97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="280" cy="3" r="3" fill="#6FCF97"/>
               </svg>
             </div>
             <!-- Footer -->
             <div style="display:flex;align-items:center;justify-content:space-between;">
               <span style="font-size:10px;color:rgba(255,255,255,0.3);">aionhub.io · 26 Apr 2026</span>
-              <div style="background:#22c55e;color:#030804;font-size:10px;font-weight:700;padding:5px 12px;border-radius:6px;">Share →</div>
+              <div style="background:#6FCF97;color:#16293A;font-size:10px;font-weight:700;padding:5px 12px;border-radius:6px;">Share →</div>
             </div>
           </div>
         </div>
         
       </div>
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">08 — Social sharing cards</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">08 — Social sharing cards</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Content every racer<br>wants to post.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">AION generates a shareable result card for every racer — designed for Instagram, Facebook, and messaging apps. Their position, their stats, their AI insight, their lap trend. One tap to share. Your brand in every post.</p>
-        <div style="background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.15); border-radius: 10px; padding: 16px; margin-bottom: 20px;">
+        <div class="callout" style="border-radius: 10px; padding: 16px; margin-bottom: 20px;">
           <p style="font-size: 12px; color: rgba(255,255,255,0.5); font-style: italic; line-height: 1.7;">"Parents were sharing the result cards before the podium ceremony was finished. Three of them tagged our club page. That never happened with a PDF results sheet."</p>
           <p style="font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 8px;">— Beta promoter, grassroots MTB series</p>
         </div>
@@ -1109,9 +1191,9 @@
     </div>
 
     <!-- Feature 09: Registration via QR -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <div>
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">09 — Registration</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">09 — Registration</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">Register, waiver, pay —<br>all from a QR code.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">Import your BikeReg start list, or let racers sign themselves up on the day. They scan one code, enter their details, sign the waiver, and pay — no staff table, no clipboard, no cash box.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -1122,10 +1204,10 @@
         </div>
       </div>
       <div style="position: relative;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:22px;">
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:22px;">
           <div style="display:flex;gap:18px;align-items:center;">
             <div style="width:92px;height:92px;border-radius:12px;background:#fff;flex-shrink:0;padding:9px;">
-              <svg width="100%" height="100%" viewBox="0 0 80 80" fill="#080d0a" aria-hidden="true">
+              <svg width="100%" height="100%" viewBox="0 0 80 80" fill="#2B4257" aria-hidden="true">
                 <path d="M4 4h20v20H4z M10 10h8v8h-8z" fill-rule="evenodd"/>
                 <path d="M56 4h20v20H56z M62 10h8v8h-8z" fill-rule="evenodd"/>
                 <path d="M4 56h20v20H4z M10 62h8v8h-8z" fill-rule="evenodd"/>
@@ -1137,38 +1219,38 @@
             <div>
               <p style="font-size:13px;font-weight:600;color:white;margin-bottom:4px;">Scan to register</p>
               <p style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace;">aionhub.io/reg/lakeside-st</p>
-              <span style="display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:#22c55e;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);padding:3px 10px;border-radius:100px;">No app needed</span>
+              <span style="display:inline-block;margin-top:10px;font-size:11px;font-weight:600;color:#6FCF97;background:rgba(111,207,151,0.12);border:1px solid rgba(111,207,151,0.25);padding:3px 10px;border-radius:100px;">No app needed</span>
             </div>
           </div>
           <div style="margin-top:18px;display:flex;flex-direction:column;gap:8px;">
-            <div style="display:flex;align-items:center;gap:10px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#22c55e;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Details &amp; category</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">Sport Men</span></div>
-            <div style="display:flex;align-items:center;gap:10px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#22c55e;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Waiver signed</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">on phone</span></div>
-            <div style="display:flex;align-items:center;gap:10px;background:rgba(34,197,94,0.06);border:1px solid rgba(34,197,94,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#22c55e;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Paid</span><span style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace;">$25.00</span></div>
-            <div style="display:flex;align-items:center;gap:10px;border:1px dashed rgba(255,255,255,0.14);border-radius:9px;padding:9px 12px;"><span style="color:#22c55e;">→</span><span style="font-size:13px;font-weight:600;color:#22c55e;flex:1;">Race-ready · plate 214</span></div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(111,207,151,0.06);border:1px solid rgba(111,207,151,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#6FCF97;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Details &amp; category</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">Sport Men</span></div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(111,207,151,0.06);border:1px solid rgba(111,207,151,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#6FCF97;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Waiver signed</span><span style="font-size:11px;color:rgba(255,255,255,0.4);">on phone</span></div>
+            <div style="display:flex;align-items:center;gap:10px;background:rgba(111,207,151,0.06);border:1px solid rgba(111,207,151,0.15);border-radius:9px;padding:9px 12px;"><span style="color:#6FCF97;font-weight:800;">✓</span><span style="font-size:13px;color:white;flex:1;">Paid</span><span style="font-size:11px;color:rgba(255,255,255,0.4);font-family:monospace;">$25.00</span></div>
+            <div style="display:flex;align-items:center;gap:10px;border:1px dashed rgba(255,255,255,0.14);border-radius:9px;padding:9px 12px;"><span style="color:#6FCF97;">→</span><span style="font-size:13px;font-weight:600;color:#6FCF97;flex:1;">Race-ready · plate 214</span></div>
           </div>
         </div>
       </div>
     </div>
 
     <!-- Feature 10: Rider profiles across races -->
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
+    <div class="row2" style="display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 80px;">
       <div style="position: relative; order: 1;">
-        <div style="background:#080d0a;border-radius:14px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:20px;">
+        <div style="background:#2B4257;border-radius:14px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 24px 64px rgba(0,0,0,0.4);padding:20px;">
           <div style="display:flex;align-items:center;gap:12px;">
-            <div style="width:46px;height:46px;border-radius:50%;background:rgba(34,197,94,0.15);border:1px solid rgba(34,197,94,0.25);color:#22c55e;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;">BW</div>
+            <div style="width:46px;height:46px;border-radius:50%;background:rgba(111,207,151,0.15);border:1px solid rgba(111,207,151,0.25);color:#6FCF97;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0;">BW</div>
             <div style="flex:1;min-width:0;"><p style="font-size:14px;font-weight:600;color:white;margin:0;">Bradley Wiggins</p><p style="font-size:11px;color:rgba(255,255,255,0.4);margin:2px 0 0;font-family:monospace;">plate 675 · chip …0264 · Sport Men</p></div>
-            <span style="font-size:11px;font-weight:600;color:#22c55e;background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25);padding:4px 10px;border-radius:100px;">47 pts</span>
+            <span style="font-size:11px;font-weight:600;color:#6FCF97;background:rgba(111,207,151,0.12);border:1px solid rgba(111,207,151,0.25);padding:4px 10px;border-radius:100px;">47 pts</span>
           </div>
           <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.07);padding-top:14px;display:flex;flex-direction:column;gap:9px;">
-            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);width:52px;font-family:monospace;">Jul 12</span><span style="font-size:13px;color:white;flex:1;">Henry Horton XC</span><span style="font-size:12px;color:#22c55e;font-weight:600;">3rd / 14</span></div>
+            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);width:52px;font-family:monospace;">Jul 12</span><span style="font-size:13px;color:white;flex:1;">Henry Horton XC</span><span style="font-size:12px;color:#6FCF97;font-weight:600;">3rd / 14</span></div>
             <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);width:52px;font-family:monospace;">Jul 8</span><span style="font-size:13px;color:white;flex:1;">Short Track 30-min</span><span style="font-size:12px;color:rgba(255,255,255,0.6);font-weight:600;">5th / 18</span></div>
-            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);width:52px;font-family:monospace;">Jun 24</span><span style="font-size:13px;color:white;flex:1;">Short Track 20-min</span><span style="font-size:12px;color:#22c55e;font-weight:600;">2nd / 15</span></div>
+            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:12px;color:rgba(255,255,255,0.4);width:52px;font-family:monospace;">Jun 24</span><span style="font-size:13px;color:white;flex:1;">Short Track 20-min</span><span style="font-size:12px;color:#6FCF97;font-weight:600;">2nd / 15</span></div>
           </div>
-          <div style="margin-top:14px;background:rgba(255,255,255,0.03);border-radius:9px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.45);">Best lap <b style="color:white;">1:38.4</b> · 9 races this season · plates &amp; chips tracked per race</div>
+          <div style="margin-top:14px;background:rgba(255,255,255,0.06);border-radius:9px;padding:10px 12px;font-size:11px;color:rgba(255,255,255,0.45);">Best lap <b style="color:white;">1:38.4</b> · 9 races this season · plates &amp; chips tracked per race</div>
         </div>
       </div>
       <div style="order: 2;">
-        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--green); margin-bottom: 10px;">10 — Rider profiles</p>
+        <p style="font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 10px;">10 — Rider profiles</p>
         <h3 style="font-size: clamp(20px, 3vw, 28px); font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 14px;">One profile that follows<br>every racer, all season.</h3>
         <p style="font-size: 15px; color: var(--text-muted); line-height: 1.75; margin-bottom: 24px;">Every rider builds a profile the first time they race — and it carries across every event. Their results, lap history, plates and chips all live in one place, so you can look anyone up in seconds.</p>
         <div style="display: flex; flex-direction: column; gap: 10px;">
@@ -1192,7 +1274,7 @@
     <p class="section-label">Pricing</p>
     <h2 class="section-title">Value-based pricing. No surprises.</h2>
     <p class="section-desc" style="margin: 0 auto 14px;">We price on value delivered — not on legacy hardware costs. Get in touch for a custom quote that fits your event.</p>
-    <p style="font-size:13px;color:var(--green);font-weight:500;margin-bottom:48px;">🎉 Free full access during beta — launching September 2026</p>
+    <p style="font-size:13px;color: var(--accent);font-weight:500;margin-bottom:48px;">Now in beta testing</p>
 
     <div class="pricing-grid">
       <div class="price-card">
@@ -1269,7 +1351,7 @@
         <p style="font-size:15px;color:var(--text-muted);line-height:1.75;margin-bottom:32px;">Whether you want to run a beta event, see a live demo, or just ask how it works — we'd love to hear from you.</p>
         <div class="contact-point">
           <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <div><h4>Join the beta</h4><p>Free full access until September 2026. Run real events and help shape the product.</p></div>
+          <div><h4>Join the beta</h4><p>Run real events in beta testing and help shape the product.</p></div>
         </div>
         <div class="contact-point">
           <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
@@ -1309,7 +1391,7 @@
           </form>
           <div id="form-success" style="display:none;text-align:center;padding:32px 0;">
             <div style="width:48px;height:48px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             </div>
             <p style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:4px;">Message sent!</p>
             <p style="font-size:13px;color:var(--text-muted);">We'll get back to you within 24 hours.</p>
@@ -1338,20 +1420,20 @@
       We built AION to change that. Not just to make timing easier — but to use race data to spark real engagement <em style="color:var(--text);">before, during, and after</em> every event. The banter from lap splits. The rivalry that builds over a season. The moment a kid sees their name in an AI-generated race story and suddenly <em style="color:var(--text);">can't wait for the next race.</em>
     </p>
 
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
+    <div class="row2s" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px;">
       <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; gap: 16px; align-items: flex-start;">
-        <div style="width: 48px; height: 48px; background: var(--green-dim); border: 1px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; color: var(--green);">J</div>
+        <div style="width: 48px; height: 48px; background: var(--green-dim); border: 1px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; color: var(--accent);">J</div>
         <div>
           <p style="font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px;">J Dub</p>
-          <p style="font-size: 12px; color: var(--green); margin-bottom: 8px; font-weight: 500;">Co-founder</p>
+          <p style="font-size: 12px; color: var(--accent); margin-bottom: 8px; font-weight: 500;">Co-founder</p>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.65;">Racer, dad, and the guy who got tired of running timing from a clipboard. Believes every grassroots race deserves pro-grade tech — and that the best rides happen when the community shows up together.</p>
         </div>
       </div>
       <div style="background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; display: flex; gap: 16px; align-items: flex-start;">
-        <div style="width: 48px; height: 48px; background: var(--green-dim); border: 1px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; color: var(--green);">L</div>
+        <div style="width: 48px; height: 48px; background: var(--green-dim); border: 1px solid var(--green-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 700; color: var(--accent);">L</div>
         <div>
           <p style="font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px;">LJ</p>
-          <p style="font-size: 12px; color: var(--green); margin-bottom: 8px; font-weight: 500;">Co-founder</p>
+          <p style="font-size: 12px; color: var(--accent); margin-bottom: 8px; font-weight: 500;">Co-founder</p>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.65;">Hardware wizard, RFID specialist, and the one who figured out how to get a chip read from a finish line to a parent's phone in under a second. If it involves an antenna and a cloud relay, LJ built it.</p>
         </div>
       </div>
@@ -1366,17 +1448,16 @@
 
 <div class="cta-section">
   <h2>Ready to make timing the easy part?</h2>
-  <p>Join promoters already using AION in beta. Free until September 2026.</p>
+  <p>Join promoters already using AION in beta testing.</p>
   <a href="https://aionhub.io" class="btn-primary" style="font-size:15px;padding:14px 32px;">
-    Open AION Hub — it's free →
+    Open AION Hub →
   </a>
 </div>
 
-<footer>
-  <div style="max-width:1100px;margin:0 auto;">
-    <p>© 2026 AION · <a href="https://aionhub.io">aionhub.io</a> · <a href="mailto:info@aionrace.com">info@aionrace.com</a> · Built for grassroots racing</p>
-  </div>
-</footer>
+
+<div class="grass"><svg class="edge" width="100%" height="100" preserveAspectRatio="xMidYMax slice" viewBox="0 0 1280 100" fill="none" stroke-width="3.5" stroke-linecap="round" aria-hidden="true" style="display:block"><path class="b" style="animation-delay:-0.0s" d="M2 100Q2 82 11 69" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M12 100Q12 49 16 16" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M24 100Q24 71 36 51" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M30 100Q30 64 16 40" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M42 100Q42 56 42 27" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.5s" d="M56 100Q56 50 64 16" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M64 100Q64 63 69 39" stroke="#494822"/><path class="b" style="animation-delay:-2.1s" d="M72 100Q72 58 85 30" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M84 100Q84 53 90 21" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M91 100Q91 63 88 39" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M101 100Q101 56 95 26" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M113 100Q113 82 118 70" stroke="#8A8A45"/><path class="b" style="animation-delay:-3.6s" d="M123 100Q123 79 109 66" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.0s" d="M133 100Q133 57 143 29" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.3s" d="M140 100Q140 69 127 48" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M155 100Q155 63 168 38" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M165 100Q165 76 172 60" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M176 100Q176 74 187 56" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.5s" d="M186 100Q186 68 186 46" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.8s" d="M191 100Q191 64 199 41" stroke="#494822"/><path class="b" style="animation-delay:-2.1s" d="M202 100Q202 63 211 38" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M216 100Q216 58 215 31" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M222 100Q222 71 208 52" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M232 100Q232 69 241 48" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M245 100Q245 78 237 64" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M252 100Q252 62 249 36" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M263 100Q263 71 252 52" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M273 100Q273 55 261 25" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M281 100Q281 49 278 16" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M293 100Q293 66 295 43" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.2s" d="M303 100Q303 49 301 16" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M313 100Q313 81 312 69" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M326 100Q326 67 322 45" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.1s" d="M331 100Q331 67 339 45" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M346 100Q346 76 339 59" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M354 100Q354 48 364 14" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M363 100Q363 74 362 56" stroke="#8A8A45"/><path class="b" style="animation-delay:-3.3s" d="M374 100Q374 59 371 32" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M383 100Q383 47 370 11" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M394 100Q394 61 389 34" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M405 100Q405 46 408 11" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M415 100Q415 76 417 60" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M425 100Q425 58 437 29" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.2s" d="M435 100Q435 53 422 21" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M445 100Q445 58 431 31" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.8s" d="M453 100Q453 61 439 35" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.1s" d="M465 100Q465 63 455 39" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M474 100Q474 83 476 71" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M482 100Q482 70 484 49" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M495 100Q495 76 507 61" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M503 100Q503 49 507 15" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M511 100Q511 47 499 12" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M522 100Q522 76 524 59" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M534 100Q534 80 546 66" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M545 100Q545 54 551 23" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M555 100Q555 78 555 63" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M564 100Q564 73 560 55" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M573 100Q573 73 578 55" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M584 100Q584 72 596 54" stroke="#494822"/><path class="b" style="animation-delay:-2.1s" d="M591 100Q591 53 605 21" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M601 100Q601 75 590 58" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M614 100Q614 49 600 15" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M623 100Q623 81 609 69" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M634 100Q634 83 630 72" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M642 100Q642 67 648 44" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.0s" d="M650 100Q650 47 659 12" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M666 100Q666 69 656 48" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M670 100Q670 56 685 27" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M681 100Q681 67 683 44" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M691 100Q691 53 699 22" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M700 100Q700 61 692 35" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M716 100Q716 61 727 35" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.1s" d="M724 100Q724 58 731 31" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.4s" d="M732 100Q732 55 732 25" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M741 100Q741 71 726 52" stroke="#8A8A45"/><path class="b" style="animation-delay:-3.0s" d="M754 100Q754 53 742 21" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M763 100Q763 72 762 53" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M775 100Q775 73 770 55" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M781 100Q781 76 774 60" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M796 100Q796 79 799 65" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M804 100Q804 61 791 34" stroke="#494822"/><path class="b" style="animation-delay:-0.9s" d="M815 100Q815 73 824 55" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M821 100Q821 56 830 27" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M832 100Q832 55 845 24" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M845 100Q845 50 840 17" stroke="#494822"/><path class="b" style="animation-delay:-2.1s" d="M851 100Q851 67 838 46" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.4s" d="M866 100Q866 52 877 20" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M872 100Q872 59 875 32" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M881 100Q881 79 895 65" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M895 100Q895 76 909 60" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M903 100Q903 59 896 32" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M911 100Q911 83 898 71" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M924 100Q924 72 930 53" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M930 100Q930 54 921 23" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.9s" d="M945 100Q945 67 935 44" stroke="#8A8A45"/><path class="b" style="animation-delay:-1.2s" d="M951 100Q951 74 948 57" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M964 100Q964 60 957 33" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M971 100Q971 59 959 31" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.1s" d="M980 100Q980 62 983 37" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.4s" d="M994 100Q994 67 985 46" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.7s" d="M1001 100Q1001 55 1002 25" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M1014 100Q1014 56 1004 27" stroke="#8A8A45"/><path class="b" style="animation-delay:-3.3s" d="M1021 100Q1021 76 1018 59" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M1031 100Q1031 68 1037 47" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M1040 100Q1040 52 1035 20" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M1052 100Q1052 75 1055 59" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M1065 100Q1065 55 1051 24" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.9s" d="M1071 100Q1071 75 1083 58" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M1081 100Q1081 51 1095 18" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M1095 100Q1095 58 1100 30" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M1105 100Q1105 66 1116 43" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.1s" d="M1112 100Q1112 72 1107 54" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M1122 100Q1122 80 1115 67" stroke="#8A8A45"/><path class="b" style="animation-delay:-2.7s" d="M1134 100Q1134 78 1134 64" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M1141 100Q1141 77 1155 61" stroke="#494822"/><path class="b" style="animation-delay:-3.3s" d="M1156 100Q1156 71 1146 51" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M1161 100Q1161 74 1166 56" stroke="#494822"/><path class="b" style="animation-delay:-0.0s" d="M1171 100Q1171 73 1167 56" stroke="#494822"/><path class="b" style="animation-delay:-0.3s" d="M1185 100Q1185 67 1170 45" stroke="#494822"/><path class="b" style="animation-delay:-0.6s" d="M1190 100Q1190 60 1184 34" stroke="#8A8A45"/><path class="b" style="animation-delay:-0.9s" d="M1205 100Q1205 57 1197 28" stroke="#494822"/><path class="b" style="animation-delay:-1.2s" d="M1213 100Q1213 77 1225 62" stroke="#494822"/><path class="b" style="animation-delay:-1.5s" d="M1222 100Q1222 56 1222 27" stroke="#494822"/><path class="b" style="animation-delay:-1.8s" d="M1234 100Q1234 54 1221 24" stroke="#494822"/><path class="b" style="animation-delay:-2.1s" d="M1246 100Q1246 52 1236 20" stroke="#494822"/><path class="b" style="animation-delay:-2.4s" d="M1254 100Q1254 50 1248 16" stroke="#494822"/><path class="b" style="animation-delay:-2.7s" d="M1266 100Q1266 71 1270 52" stroke="#494822"/><path class="b" style="animation-delay:-3.0s" d="M1275 100Q1275 60 1263 33" stroke="#8A8A45"/><path class="b" style="animation-delay:-3.3s" d="M1286 100Q1286 70 1271 49" stroke="#494822"/><path class="b" style="animation-delay:-3.6s" d="M1291 100Q1291 57 1285 28" stroke="#8A8A45"/></svg></div>
+<footer><div class="t pad"><div class="big">Get more people out on bikes.</div><div class="y">It starts at the grassroots.</div></div><svg class="edge" width="100%" height="170" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1280 170" fill="none" stroke="#FAB44B" stroke-linecap="round" aria-hidden="true" style="display:block"><path class="r" pathLength="1" style="animation-delay:0.0s" d="M90 0Q91 26 90 52" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:0.5s" d="M90 52Q77 68 108 85" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.0s" d="M108 85Q118 92 132 98" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M132 98Q141 96 151 94" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M132 98Q127 108 137 117" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.0s" d="M108 85Q112 98 104 111" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M104 111Q99 120 115 128" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M104 111Q114 119 92 127" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.5s" d="M90 52Q104 68 71 84" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.0s" d="M71 84Q62 98 71 111" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M71 111Q85 119 82 127" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M71 111Q63 118 57 125" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.0s" d="M71 84Q62 90 47 97" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M47 97Q62 106 40 115" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M47 97Q56 94 29 91" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.2s" d="M300 0Q310 26 300 52" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:0.7s" d="M300 52Q310 67 322 82" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.2s" d="M322 82Q327 85 348 89" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M348 89Q344 85 366 81" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M348 89Q353 95 363 101" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.2s" d="M322 82Q331 95 321 109" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M321 109Q313 116 334 123" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M321 109Q332 118 313 126" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.7s" d="M300 52Q303 67 278 83" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.2s" d="M278 83Q291 96 283 109" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M283 109Q271 117 295 124" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M283 109Q277 118 275 127" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.2s" d="M278 83Q289 88 254 94" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M254 94Q256 101 241 108" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.7s" d="M254 94Q262 92 234 91" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.4s" d="M520 0Q526 26 526 52" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:0.9s" d="M526 52Q533 66 549 81" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.4s" d="M549 81Q561 83 576 85" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M576 85Q587 80 593 76" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M576 85Q582 93 586 101" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.4s" d="M549 81Q560 95 545 108" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M545 108Q534 116 557 124" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M545 108Q541 114 530 120" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.9s" d="M526 52Q526 67 505 83" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.4s" d="M505 83Q510 96 503 110" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M503 110Q502 118 514 126" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M503 110Q502 118 494 127" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.4s" d="M505 83Q493 88 481 94" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M481 94Q492 102 471 111" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.9s" d="M481 94Q466 90 463 87" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.6s" d="M760 0Q762 26 754 52" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:1.1s" d="M754 52Q745 68 772 85" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.6s" d="M772 85Q775 90 797 95" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M797 95Q786 91 815 87" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M797 95Q798 102 809 109" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.6s" d="M772 85Q782 97 762 110" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M762 110Q765 120 763 129" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M762 110Q774 117 750 125" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.1s" d="M754 52Q768 64 726 77" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.6s" d="M726 77Q735 90 727 104" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M727 104Q731 113 735 122" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M727 104Q739 111 714 118" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.6s" d="M726 77Q725 77 699 77" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M699 77Q709 84 686 92" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.1s" d="M699 77Q711 71 685 64" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:0.8s" d="M990 0Q992 26 992 52" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:1.3s" d="M992 52Q1001 66 1017 80" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.8s" d="M1017 80Q1015 85 1042 91" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M1042 91Q1031 90 1061 88" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M1042 91Q1030 99 1052 108" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.8s" d="M1017 80Q1024 93 1025 106" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M1025 106Q1029 112 1040 119" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M1025 106Q1016 115 1021 125" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.3s" d="M992 52Q1000 67 970 82" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:1.8s" d="M970 82Q979 95 968 109" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M968 109Q965 116 981 123" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M968 109Q981 117 959 126" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.8s" d="M970 82Q976 84 943 86" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M943 86Q930 94 932 102" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.3s" d="M943 86Q928 83 925 80" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.0s" d="M1190 0Q1193 26 1182 51" stroke-width="6"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M1182 51Q1195 68 1201 84" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:2.0s" d="M1201 84Q1206 88 1226 92" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1226 92Q1228 91 1246 90" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1226 92Q1213 100 1238 108" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.0s" d="M1201 84Q1201 97 1199 111" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1199 111Q1207 119 1208 128" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1199 111Q1193 119 1190 128" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:1.5s" d="M1182 51Q1190 67 1160 82" stroke-width="3.7199999999999998"/><path class="r" pathLength="1" style="animation-delay:2.0s" d="M1160 82Q1169 95 1157 109" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1157 109Q1151 118 1163 127" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1157 109Q1167 116 1145 124" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.0s" d="M1160 82Q1147 87 1135 92" stroke-width="2.3064"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1135 92Q1144 101 1128 110" stroke-width="1.429968"/><path class="r" pathLength="1" style="animation-delay:2.5s" d="M1135 92Q1126 90 1116 89" stroke-width="1.429968"/></svg>
+<div class="f pad">© 2026 AION · <a href="https://aionhub.io">aionhub.io</a> · <a href="mailto:info@aionrace.com">info@aionrace.com</a> · Built for grassroots racing</div></footer>
 
 <script>
   const form = document.getElementById('contact-form');
