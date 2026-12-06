@@ -1,0 +1,61 @@
+/* AION brand tokens for public pages (palette v2, approved 2026-12-06).
+   Single source: the aion repo, brand/. Do not edit a copy in another repo;
+   change it here and run brand:sync. Middle step of each family is the lead colour. */
+:root {
+  /* sun */
+  --aion-sun-pale: #FFF1BF;
+  --aion-sun-glow: #FFE070;
+  --aion-sun-sun: #FFC933;
+  --aion-sun-amber: #F2A516;
+  --aion-sun-ember: #C97A06;
+  /* sky */
+  --aion-sky-mist: #DDF0FB;
+  --aion-sky-air: #A5D8F3;
+  --aion-sky-sky: #5DB7E8;
+  --aion-sky-lake: #2A8AC4;
+  --aion-sky-dusk: #1F5F8E;
+  /* grass */
+  --aion-grass-spring: #D8F2C0;
+  --aion-grass-meadow: #8ED45A;
+  --aion-grass-grass: #4DB04A;
+  --aion-grass-leaf: #2E8540;
+  --aion-grass-pine: #1D5A33;
+  /* trail */
+  --aion-trail-sand: #F0E3CD;
+  --aion-trail-dust: #DCC3A0;
+  --aion-trail-trail: #B98B5E;
+  --aion-trail-clay: #8F6040;
+  --aion-trail-noir: #4C3625;
+  /* slate */
+  --aion-slate-cloud: #E6ECEF;
+  --aion-slate-ash: #A9B5B4;
+  --aion-slate-haze: #7C93A5;
+  --aion-slate-slate: #4E6A83;
+  --aion-slate-night: #2F4357;
+  /* olive */
+  --aion-olive-moss: #C9CBA0;
+  --aion-olive-sage: #97996A;
+  --aion-olive-fern: #6F7140;
+  --aion-olive-olive: #494822;
+  --aion-olive-bark: #2E2E15;
+
+  --aion-mist: #EEF0EC;   /* page background */
+  --aion-white: #FFFFFF;  /* cards, text on dark */
+  --aion-cancelled: #B3261E; /* status: cancelled (white text) */
+  --aion-kit-pink: #E67CB2;      /* photo kits only */
+  --aion-kit-turquoise: #5CC7B2; /* photo kits only */
+
+  /* roles */
+  --aion-button: var(--aion-sun-sun);        /* text on it: noir */
+  --aion-text: var(--aion-trail-noir);
+  --aion-link: var(--aion-sky-dusk);
+  --aion-on: var(--aion-grass-leaf);         /* status: on (white text) */
+
+  --aion-font: "Figtree", system-ui, sans-serif;
+  --aion-mono: "JetBrains Mono", ui-monospace, monospace;
+  --aion-radius-table: 4px;
+  --aion-radius: 6px;
+}
+body { font-family: var(--aion-font); color: var(--aion-text); background: var(--aion-mist); }
+.aion-num { font-family: var(--aion-mono); font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { .aion-motion { animation: none !important; } }
