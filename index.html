@@ -267,10 +267,10 @@ nav{position:sticky;top:0;z-index:100;background:#fff;backdrop-filter:none;borde
 /* hero */
 .hero{position:relative;min-height:600px;padding:0;text-align:left;background:#4C3625;border:0;color:#fff;overflow:hidden;display:flex;align-items:center}
 .hero::before{display:none}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero .shade{position:absolute;inset:0;background:linear-gradient(260deg,rgba(20,24,30,.82),rgba(20,24,30,.55) 45%,rgba(20,24,30,0) 72%)}
+.hero img{position:absolute;top:0;right:0;width:68%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,#4C3625 0,#4C3625 32%,rgba(76,54,37,.85) 38%,rgba(76,54,37,0) 58%)}
 .hero .copy{position:relative;width:100%;padding-top:56px;padding-bottom:56px;text-shadow:0 1px 12px rgba(0,0,0,.6)}
-.hero .copy>*{max-width:620px;margin-left:auto}
+.hero .copy>*{max-width:560px}
 .hero .credit{position:absolute;left:16px;bottom:10px;font-size:12px;color:#fff;opacity:.85;text-shadow:0 1px 4px rgba(0,0,0,.7)}.hero .credit a{color:#fff}
 .hero .badge{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#FFC933;margin-bottom:14px}
 .hero h1{font-size:clamp(34px,6.4vw,54px);font-weight:600;line-height:1.08;letter-spacing:0;margin:0 0 16px;color:#fff;max-width:640px}
@@ -354,6 +354,7 @@ thead th{background:transparent!important;border-bottom:0!important}
   .nav-links{display:flex!important;order:3;width:100%;margin:0;gap:18px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
   .nav-cta{margin-left:auto;font-size:14px}
   .hero{min-height:560px}
+  .hero img{width:100%}
   .hero .shade{background:linear-gradient(180deg,rgba(20,24,30,.55),rgba(20,24,30,.78))}
   .stats{flex-direction:column}
 }
@@ -378,7 +379,7 @@ thead th{background:transparent!important;border-bottom:0!important}
   <a href="https://aionhub.io" class="nav-cta">Open AION Hub →</a>
 </div></nav>
 
-<div class="hero"><img src="hero.webp" alt="Mountain bike racers riding in a line on a grass course" fetchpriority="high"><div class="shade"></div><div class="credit">Photo: <a href="https://gallery.elainelongphoto.com/" target="_blank" rel="noopener">Elaine Long Photo</a></div>
+<div class="hero"><img src="hero.jpg" alt="A mountain bike racer coming down a grassy trail between trees" fetchpriority="high"><div class="shade"></div><div class="credit">Photo: <a href="https://gallery.elainelongphoto.com/" target="_blank" rel="noopener">Elaine Long Photo</a></div>
 <div class="copy pad">
   <div class="badge">Now in beta testing</div>
   <h1>Race timing that gets out of the way.<br>So <em>pedaling hard</em> can be the hard part.</h1>
