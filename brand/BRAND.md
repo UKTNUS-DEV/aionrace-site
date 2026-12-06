@@ -79,6 +79,10 @@ off (`prefers-reduced-motion`).
 ## Every public page must
 - work on a phone (no fixed widths; stack columns; 16px form fields);
 - use only buttons and links that go somewhere real;
+- not link to the race timing app or its results until the new race timing app launches
+  and the old results are moved over. aionhub.io is the platform; aionrace.com is the
+  timing and results app. Until launch, aionrace.com shows no button to the platform and
+  says: "Updates coming for 2027. Check back soon.";
 - load its colours and fonts from `brand.css`, not its own copies.
 
 ## How pages share this guide
